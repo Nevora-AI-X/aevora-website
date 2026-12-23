@@ -310,15 +310,6 @@ footer .logo .wordmark{height:18px;width:206px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(16,28,44,.08)}
 .price{font:500 32px var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.price small{font:400 15px var(--text);letter-spacing:0;color:var(--ink2)}
 
-/* ===== innovation ===== */
-.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);position:relative}
-.path::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(139,217,255,.25)}
-.path::after{content:"";position:absolute;left:0;width:12.5%;top:9px;height:1px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-.path>div{position:relative;padding:40px 20px 0 0}
-.path>div::before{content:"";position:absolute;left:0;top:3px;width:13px;height:13px;border-radius:50%;background:var(--navy);border:1.5px solid rgba(139,217,255,.5)}
-.path>div.now::before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px var(--cyan)}
-.path h3{margin:8px 0 8px}
-@media(max-width:820px){.path{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:32px}.path::before,.path::after{display:none}}
 
 /* ===== partners + contact ===== */
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -449,7 +440,7 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
 
 <nav id="nav"><div class="in">
   <a class="logo" href="#top" aria-label="AEVORO home"><svg class="wordmark" viewBox="0 0 1142 100" aria-hidden="true" focusable="false"><use href="#aevoro-wordmark"/></svg></a>
-  <div class="links" id="navLinks"><a class="on" href="#top">Home</a><a href="#technology">Technology</a><a href="#skin">Skin scan</a><a href="#treatment">Treatment</a><a href="#devices">Devices</a><a href="#innovation">Innovation</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="links" id="navLinks"><a class="on" href="#top">Home</a><a href="#technology">Technology</a><a href="#skin">Skin scan</a><a href="#treatment">Treatment</a><a href="#devices">Devices</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   <div style="display:flex;gap:8px"><button id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button><button id="cartBtn" aria-label="Open cart">Cart <span id="count">0</span></button></div>
 </div></nav>
 
@@ -677,18 +668,6 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
   </div>
 </div></section>
 
-<section class="band xv dark" id="innovation"><div class="wrap">
-  <div class="mono">Innovation</div>
-  <h2 style="margin-top:18px;max-width:18ch">From concept to launch, step by step.</h2>
-  <p class="lead">We are an early-stage company. This is the path every AEVORO device follows before it reaches a customer.</p>
-  <div class="path">
-    <div class="now"><div class="mono">Now</div><h3>Concept and design</h3><p>Defining the devices, their engineering and their AI.</p></div>
-    <div><div class="mono">Next</div><h3>Prototype and testing</h3><p>Building working units and testing them in the lab.</p></div>
-    <div><div class="mono">Then</div><h3>Safety and approvals</h3><p>Safety checks, and any approval each market asks for.</p></div>
-    <div><div class="mono">Launch</div><h3>Available to order</h3><p>Devices ship to homes, aesthetic clinics and partners.</p></div>
-  </div>
-</div></section>
-
 <section class="band" id="about"><div class="wrap split">
   <div>
     <div class="mono">About us</div>
@@ -732,8 +711,8 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
 
 <footer><div class="wrap">
   <div><a class="logo" href="#top" aria-label="AEVORO home"><svg class="wordmark" viewBox="0 0 1142 100" aria-hidden="true" focusable="false"><use href="#aevoro-wordmark"/></svg></a><p style="margin-top:14px">Intelligent aesthetic devices.</p></div>
-  <div><p><a href="#technology">Our technology</a></p><p><a href="#devices">Our devices</a></p><p><a href="#innovation">Innovation</a></p><p><a href="#contact">Contact</a></p></div>
-  <div><p>AEVORO aesthetic devices are in development. They support skin analysis and skin care, and do not replace a doctor's diagnosis.</p><p>© 2026 AEVORO · <a href="#privacy" style="text-decoration:underline">Privacy</a> · <a href="#terms" style="text-decoration:underline">Terms</a></p>
+  <div><p><a href="#technology">Our technology</a></p><p><a href="#devices">Our devices</a></p><p><a href="#contact">Contact</a></p></div>
+  <div><p>AEVORO aesthetic devices support skin analysis and skin care, and do not replace a doctor's diagnosis.</p><p>© 2026 AEVORO · <a href="#privacy" style="text-decoration:underline">Privacy</a> · <a href="#terms" style="text-decoration:underline">Terms</a></p>
   <p><a href="https://www.nodalscan.com/#building" target="_blank" rel="noopener" style="text-decoration:underline">AI Team by Nodal AI</a></p>
   <details id="privacy"><summary>Privacy notice</summary><p>Our full privacy policy will be published before launch. The enquiry form emails the details you type to AEVORO, so that we can answer you. We do not use them for anything else. If you join the newsletter, we keep your email address, your discount code, what you agreed to and when, and whether the code came with an order list. We use them to send you the newsletter and to give the discount once. They are kept in our database, hosted by Supabase in the United States. Every newsletter has a link to stop. After you stop, we keep your address only so that we don't write to you again or give the discount twice, and you can ask us to delete it. The free skin scan runs in your own browser, and your cart is kept only in your own browser until you send it to us as an enquiry. For any question about your details, write to <a href="mailto:info@aevoroscience.com" style="text-decoration:underline">info@aevoroscience.com</a>.</p></details>
   <details id="terms"><summary>Terms of use</summary><p>Full terms of sale and use will be published before launch. The cart is for enquiries only. Online payment is not open, and no money is charged on this website.</p></details></div>
@@ -1290,12 +1269,12 @@ const onScroll=()=>nav.classList.toggle('solid',scrollY>30);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const links=[...document.querySelectorAll('.links a')];
 const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id==='pillars'?'technology':e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}},{rootMargin:'-45% 0px -50% 0px'});
-for(const id of['top','technology','pillars','skin','treatment','devices','innovation','about','contact'])navIO.observe($(id));
+for(const id of['top','technology','pillars','skin','treatment','devices','about','contact'])navIO.observe($(id));
 
 // cinematic reveals (GSAP ScrollTrigger)
 if(window.gsap&&window.ScrollTrigger&&!reduce){
   gsap.registerPlugin(ScrollTrigger);
-  for(const el of document.querySelectorAll('.band h2, .band .lead, .pillar, .card, .path > div, .steps > div, form.f')){
+  for(const el of document.querySelectorAll('.band h2, .band .lead, .pillar, .card, .steps > div, form.f')){
     gsap.from(el,{y:40,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}});
   }
   gsap.to('.hstage',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});

@@ -10,7 +10,7 @@ const SIZE = 100, BOX = 340, C = BOX / 2;                 // robot size and draw
 const THINK = 1100, SLEEP = 9000;           // ms without movement: over a button it only ever points, then sleeps
 const TYPING = 'textarea,select,[contenteditable],input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.cam';
 const HOT = 'a,button,summary,label,[role=button],[data-add],.pick';
-const IDEA = { top: 'dna', technology: 'gear', pillars: 'gear', skin: 'face', treatment: 'spark', devices: 'pen', innovation: 'bulb', about: 'heart', contact: 'mail' };
+const IDEA = { top: 'dna', technology: 'gear', pillars: 'gear', skin: 'face', treatment: 'spark', devices: 'pen', about: 'heart', contact: 'mail' };
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (now, want, rate, dt) => now + (want - now) * (1 - Math.exp(-rate * dt));
 
 // small line pictures for the thought bubble, drawn in a 24 x 24 square
