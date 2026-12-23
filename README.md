@@ -7,7 +7,7 @@ Third-party libraries in lib/: GSAP (GreenSock standard license).
 
 ## Newsletter and the 6% code
 
-The newsletter form, the code in the cart and the `#welcome=` and `#stop=` links from the email all use the "enquiry" function in aevoro-app, which must be deployed first. The discount is `PERK` in `index.html`: 6% off VYRA, never cartridges. When the wording beside the tick box or in the privacy notice changes, change `notice` in the form's code too.
+The newsletter form, the code in the cart and the `#welcome=` and `#stop=` links from the email all use the "enquiry" function in aevoro-app, which must be deployed first. The discount is `PERK` in `index.html`: 6% off VYRA, never cartridges, for 12 hours after the code is emailed. When the wording beside the tick box or in the privacy notice changes, change `notice` in the form's code too.
 
 ## Full report: opening soon
 

@@ -657,8 +657,8 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
   <div>
     <div class="mono">Newsletter</div>
     <h2 style="margin-top:18px">6% off your first VYRA.</h2>
-    <p class="lead">Join the AEVORO newsletter for news about our devices and offers. We email you a personal code for 6% off VYRA on your first order.</p>
-    <p class="note">The discount is for the VYRA device only, not for cartridges. One code for each email address.</p>
+    <p class="lead">Join the AEVORO newsletter for news about our devices and offers. We email you a personal code for 6% off VYRA on your first order. The code is valid for 12 hours.</p>
+    <p class="note">The discount is for the VYRA device only, not for cartridges. One code for each email address. It ends 12 hours after we email it, so send us your order list before then.</p>
   </div>
   <form class="join glass" id="joinForm" style="scroll-margin-top:96px">
     <label>Email<input id="n-email" type="email" maxlength="200" required autocomplete="email"></label>
@@ -669,7 +669,7 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
   </form>
   <div class="join glass" id="stopBox" hidden>
     <h3>Stop the newsletter?</h3>
-    <p style="margin:0">You will get no more newsletters from us. Your 6% code keeps working.</p>
+    <p style="margin:0">You will get no more newsletters from us. If your 6% code is still in time, it keeps working.</p>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="pri" id="stopBtn">Stop newsletters</button><span class="msg" id="stopOk" role="status"></span></div>
   </div>
 </div></section>
@@ -783,20 +783,24 @@ if(!reduce&&matchMedia('(hover:hover)').matches)for(const c of document.querySel
 const bulkNote=(p,q)=>{const b=p.bulk;if(!b||q>=b.from)return'';const now=p.price*q,then=b.price*b.from;
   return then>now?`<div class="note">${fmt(b.price)} each from ${b.from} pieces</div>`:`<div class="note deal">${b.from} pieces cost ${fmt(then)}, ${then<now?`${fmt(now-then)} less than ${q}`:`the same as ${q}`}.</div><button class="x" data-bulk="${p.id}">Change to ${b.from}</button>`};
 // Newsletter code: 6% off VYRA only, never cartridges. The "enquiry" function checks the code again when the list is sent.
-let code='';try{code=localStorage.getItem('aevoro-welcome')||''}catch(e){}
-const setCode=c=>{code=c;try{c?localStorage.setItem('aevoro-welcome',c):localStorage.removeItem('aevoro-welcome')}catch(e){}};
+// It ends 12 hours after the email; "ends" is that time.
+let code='',ends=0;try{[code,ends]=JSON.parse(localStorage.getItem('aevoro-welcome'))||['',0]}catch(e){}
+const setCode=(c,t=0)=>{code=c;ends=t;try{c?localStorage.setItem('aevoro-welcome',JSON.stringify([c,t])):localStorage.removeItem('aevoro-welcome')}catch(e){}};
+const ENDED='This code has expired. Codes are valid for 12 hours.';
+function checkTime(){if(code&&Date.now()>=ends){setCode('');drawCode(ENDED);$('total').textContent=fmt(total())}}
 const off=()=>code&&cart[PERK.id]?Math.round(P.find(p=>p.id===PERK.id).price*cart[PERK.id]*PERK.rate*100)/100:0;
 function drawCode(say=''){
   $('codebox').innerHTML=code
-    ?`<div class="off"><span>Newsletter 6% off VYRA</span><span>${off()?'−'+fmt(off()):''}</span></div>${off()?'':'<p class="note">Add VYRA to your cart to use it. Cartridges are not discounted.</p>'}<div class="off"><span class="note" id="codeOn"></span><button class="x" id="codeRm">Remove code</button></div>`
+    ?`<div class="off"><span>Newsletter 6% off VYRA</span><span>${off()?'−'+fmt(off()):''}</span></div>${off()?'':'<p class="note">Add VYRA to your cart to use it. Cartridges are not discounted.</p>'}<div class="off"><span class="note" id="codeOn"></span><button class="x" id="codeRm">Remove code</button></div><p class="note">Valid until <b id="codeEnds"></b>. Send your list before then.</p>`
     :`<label for="codeIn">Newsletter code</label><div class="line"><input id="codeIn" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="go" id="codeGo">Apply</button></div><p class="note" role="status" id="codeMsg"></p>`;
-  if(code)$('codeOn').textContent=code;
+  if(code){$('codeOn').textContent=code;$('codeEnds').textContent=new Date(ends).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})}
   else if(say)$('codeMsg').textContent=say;
   else $('codeMsg').innerHTML='No code yet? <a href="#newsletter" id="codeJoin">Join the newsletter</a> for 6% off VYRA.';
 }
 const sum=()=>Object.entries(cart).reduce((s,[k,q])=>{const p=P.find(p=>p.id===k);return p?s+each(p,q)*q:s},0);
 const total=()=>Math.round((sum()-off())*100)/100;
 function draw(bump){
+  checkTime();
   for(const k in cart)if(!P.find(p=>p.id===k))delete cart[k];
   const n=Object.values(cart).reduce((a,b)=>a+b,0),c=$('count');
   c.textContent=n;
@@ -825,6 +829,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 // Until online payment opens, the cart goes into the enquiry form as a list.
 let listed='';
 $('checkout').addEventListener('click',()=>{
+  const had=code;checkTime();if(had&&!code)return; // show the new total first
   const m=$('b-msg'),own=m.value.replace(listed,'').trim();
   listed='I am interested in:\n'+Object.entries(cart).map(([k,q])=>{const p=P.find(x=>x.id===k);return`- ${q} x ${p.name} at ${fmt(each(p,q))} each (${fmt(each(p,q)*q)})`}).join('\n')+(off()?`\nNewsletter code ${code}: 6% off VYRA (-${fmt(off())})`:'')+`\nTotal: ${fmt(total())}`;
   m.value=own?listed+'\n\n'+own:listed;if($('b-type').selectedIndex===0)$('b-type').value='Individual with a question';
@@ -847,14 +852,14 @@ $('partnerForm').addEventListener('submit',async e=>{
 });
 
 // ===== newsletter: join, use the code, stop =====
-const ask=async body=>{const r=await fetch(ENQUIRY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(40000)});if(!r.ok)throw r.status;return(await r.json()).ok};
+const ask=async body=>{const r=await fetch(ENQUIRY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(40000)});if(!r.ok)throw r.status;return r.json()};
 // Change "notice" when the words beside the tick box or in the privacy notice change: it is kept with each sign-up.
 $('joinForm').addEventListener('submit',async e=>{
   e.preventDefault();const form=e.target,ok=$('n-ok'),send=$('n-send');if(send.disabled)return;
   send.disabled=true;ok.textContent='Sending…';
   try{
     await ask({action:'join',email:$('n-email').value,agreed:$('n-agree').checked,notice:'newsletter-2026-12-23',website:$('n-website').value});
-    form.reset();ok.textContent='Check your inbox, and spam too. Your code is in our email: press its button to confirm your address.';
+    form.reset();ok.textContent='Check your inbox, and spam too. Press the button in our email to confirm your address. A new code is valid for 12 hours.';
   }catch(err){
     ok.textContent=err===400?'Please check your email address and tick the box.':err===429?'Many people are joining right now. Please try again in an hour.':'That did not work. Please try again, or write to info@aevoroscience.com.';
   }finally{send.disabled=false}
@@ -863,10 +868,11 @@ async function useCode(c){
   c=c.trim().toUpperCase();if(!c)return;
   $('codebox').querySelectorAll('button,input').forEach(b=>b.disabled=true);
   let say='';
-  try{if(await ask({action:'check',code:c}))setCode(c);else say='We don\'t know this code. Please check it against your email.'}
+  try{const a=await ask({action:'check',code:c});if(a.ok)setCode(c,Date.parse(a.expires));else say=a.expired?ENDED:'We don\'t know this code. Please check it against your email.'}
   catch(e){say='The code could not be checked. Please try again.'}
   drawCode(say);if(!code)$('codeIn').value=c;
   $('total').textContent=fmt(total());
+  return say;
 }
 $('codebox').addEventListener('click',e=>{
   if(e.target.id==='codeGo')useCode($('codeIn').value);
@@ -875,18 +881,23 @@ $('codebox').addEventListener('click',e=>{
 });
 $('codebox').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='codeIn')useCode(e.target.value)});
 // The links in the email: #welcome=CODE puts VYRA in the cart with the code, #stop=TOKEN offers to stop newsletters.
-function fromEmail(){
+async function fromEmail(){
   const [,what,value]=location.hash.match(/^#(welcome|stop)=([\w-]{4,40})$/)||[];if(!what)return;
   history.replaceState(null,'',location.pathname+location.search);
-  if(what==='welcome'){if(!cart[PERK.id]){cart[PERK.id]=1;draw(1)}open(true);useCode(value);return}
+  if(what==='welcome'){
+    if(await useCode(value)===ENDED){$('n-ok').textContent='Thank you. Your email address is confirmed. Your 6% code has ended.';$('newsletter').scrollIntoView();return}
+    if(code&&!cart[PERK.id])cart[PERK.id]=1;
+    if(code)draw(1);open(true);return;
+  }
   $('joinForm').hidden=true;$('stopBox').hidden=false;$('newsletter').scrollIntoView();
   $('stopBtn').onclick=async()=>{
     $('stopBtn').disabled=true;$('stopOk').textContent='One moment…';
-    try{$('stopOk').textContent=await ask({action:'stop',token:value})?'Done. You will get no more newsletters.':'This link is not valid. Please write to info@aevoroscience.com.'}
+    try{$('stopOk').textContent=(await ask({action:'stop',token:value})).ok?'Done. You will get no more newsletters.':'This link is not valid. Please write to info@aevoroscience.com.'}
     catch(e){$('stopOk').textContent='That did not work. Please try again.';$('stopBtn').disabled=false}
   };
 }
 addEventListener('hashchange',fromEmail);
+setInterval(checkTime,20000);
 
 document.addEventListener('click',e=>{const a=e.target.closest('[data-interest]');if(!a)return;const t=$('b-type'),m=$('b-msg');t.value='Individual with a question';if(!m.value)m.value='I would like to ask about '+a.dataset.interest+'.'});
 // ===== online skin scan (runs fully in the browser) =====
