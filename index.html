@@ -152,9 +152,9 @@ html.camopen{overflow:hidden}
 .mbar small{grid-column:1/-1;color:var(--ink2);font-size:13.5px;margin-top:-4px}
 .signs{list-style:none;margin:var(--sp1) 0 0;padding:0}
 .signs li{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid rgba(16,28,44,.08);font-size:15px}
-.signs b{font-weight:400}.signs .lv{grid-column:3;min-width:4.2em;text-align:right;font:500 14px var(--mono)}.signs small{grid-column:1/-1;color:var(--ink2);font-size:13.5px}
-.lvb{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.lvb u{height:8px;border-radius:4px;background:#E3EAF2}
-[data-level=few] .lvb u:nth-child(1),[data-level=some] .lvb u:nth-child(-n+2),[data-level=many] .lvb u{background:var(--action)}[data-level=none] .lv{color:var(--ink2)}
+.signs b{font-weight:400}.signs .lv{grid-column:3;min-width:5.6em;text-align:right;font:500 14px var(--mono)}.signs small{grid-column:1/-1;color:var(--ink2);font-size:13.5px}
+.lvb{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.lvb u{height:8px;border-radius:4px;background:#E3EAF2}
+[data-level="0"] .lvb u:nth-child(1),[data-level="1"] .lvb u:nth-child(-n+2),[data-level="2"] .lvb u:nth-child(-n+3),[data-level="3"] .lvb u:nth-child(-n+4),[data-level="4"] .lvb u{background:var(--action)}[data-level=none] .lv{color:var(--ink2)}
 .look{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;font-size:14px;color:var(--ink2)}.look[hidden]{display:none}
 .look button{min-height:44px;padding:0 14px;font-size:14px;display:inline-flex;align-items:center;gap:8px}.look button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(16,28,44,.25)}
 .look button[aria-pressed=true]{border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
@@ -403,7 +403,7 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
 .phase button{display:grid;grid-template-columns:30px minmax(0,1fr);align-content:center;justify-content:stretch;align-items:start;gap:4px 14px;text-align:left;padding:18px 20px;border-radius:var(--r-m);letter-spacing:0;text-transform:none;font:400 15.5px/1.5 var(--text);border-color:rgba(139,217,255,.16)!important;transition:background .4s,border-color .4s}
 .phase b{font:500 18px/1.3 var(--display);color:#fff}.phase i{grid-row:1/3;font:500 13px/24px var(--mono);color:var(--iceblue)}.phase span{color:#A9B8CC}
 .phase button.on{background:rgba(22,139,255,.2)!important;border-color:var(--blue)!important}.phase button.on span{color:#DCE7F4}
-.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .read{padding:24px 22px;display:flex;flex-direction:column;gap:10px;transition:border-color .4s,background .4s}
 .read p{margin:0;font-size:15px;line-height:1.55}.read small{margin-top:auto;padding-top:12px;font:500 13px/1.4 var(--text);color:var(--iceblue)}
 .read.wait small{color:#FFD27A}.read .low{display:none}
@@ -430,10 +430,12 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
 .codebox .note{margin:0}
 /* not available yet: a greyed picture and a bold label */
 .card.soon .media img{filter:grayscale(1) contrast(.82) brightness(1.04);opacity:.62}.card.soon .concept{font-weight:700;color:var(--ink);border:1.5px solid var(--ink)}
-/* the small pen that follows the mouse (vyra/cursor.js) */
-.mpen,.mcell{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}
-.mpen{z-index:36;width:112px;height:91px;margin:-87px 0 0 -4px;transform-origin:4px 87px;opacity:0;transition:opacity .3s}.mpen.on{opacity:1}.mpen.on.soft{opacity:.22}
-.mpen img{display:block;width:100%;height:100%;transform-origin:4px 87px;transition:transform .18s ease;filter:drop-shadow(5px 9px 7px rgba(7,20,38,.28))}.mpen.press img{transform:translate(-4px,4px)}
+/* the mini robot that takes the place of the mouse arrow (vyra/robot-pointer.js) */
+.robot-pointer{position:fixed;left:0;top:0;width:340px;height:340px;z-index:2147483000;pointer-events:none;visibility:hidden;margin:0;will-change:transform}
+.robot-pointer.on{visibility:visible}
+.robot-on,.robot-on *{cursor:none!important}
+/* glowing cells and DNA beads behind the mouse (vyra/cells.js) */
+.mcell{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}
 .mcell{z-index:35;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;opacity:0;background:radial-gradient(circle at 56% 58%,rgba(84,100,214,.85) 0 20%,rgba(104,150,236,.35) 27%,transparent 29%),radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 7%,transparent 20%),radial-gradient(circle,rgba(139,217,255,.30) 0 56%,rgba(22,139,255,.62) 68%,rgba(139,217,255,.28) 71%);box-shadow:0 0 14px rgba(53,176,255,.6)}
 .mcell.bead{background:radial-gradient(circle at 34% 28%,#E9F6FF 0 8%,#5FA8F0 34%,#1C5FC4 78%)}
 
@@ -508,7 +510,7 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
   <div class="pillars">
     <article class="pillar glass">
       <svg viewBox="0 0 320 170" aria-hidden="true"><ellipse cx="160" cy="85" rx="46" ry="60" fill="none" stroke="#8493A3" stroke-width="1.5"/><g fill="#168BFF" fill-opacity=".16" stroke="#168BFF" stroke-width="1.2"><ellipse class="node" cx="160" cy="48" rx="24" ry="11"/><ellipse class="node" cx="138" cy="92" rx="13" ry="16"/><ellipse class="node" cx="182" cy="92" rx="13" ry="16"/><ellipse class="node" cx="160" cy="128" rx="13" ry="8"/></g><path d="M92 74h136" stroke="#35D9F5" stroke-width="2.5" stroke-linecap="round"/><g fill="none" stroke="#BFC9D4" stroke-width="1.5"><path d="M92 36V22h14M228 36V22h-14M92 134v14h14M228 134v14h-14"/></g></svg>
-      <div class="mono">01 · Scan</div><h3>Reads your skin from one photo</h3><p>The free scan reads wrinkles, pigmentation and pores, with tone, redness, brightness and texture. The full report<span data-soon>, opening soon,</span> adds findings for each area of the face.</p>
+      <div class="mono">01 · Scan</div><h3>Reads your skin from one photo</h3><p>The free scan reads wrinkles, fine lines, pigmentation, pimples and pores, with tone, redness, brightness and texture. The full report<span data-soon>, opening soon,</span> adds findings for each area of the face.</p>
     </article>
     <article class="pillar glass">
       <svg viewBox="0 0 320 170" aria-hidden="true"><g stroke="#E3EAF2" stroke-width="10" stroke-linecap="round"><path d="M80 42h160M80 71h160M80 100h160M80 129h160"/></g><g stroke="#168BFF" stroke-width="10" stroke-linecap="round"><path d="M80 71h112M80 100h136M80 129h122"/><path class="node" d="M80 42h62" stroke="#35D9F5"/></g></svg>
@@ -525,7 +527,7 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
   <div class="center">
     <div class="mono">Online skin scan</div>
     <h2 class="mt">Scan your skin in seconds.</h2>
-    <p class="lead">Take or choose a clear, front-facing photo. Our scanner reads wrinkles, pigmentation, pores, tone, redness, brightness and texture, and marks what it finds on your photo. Your photo stays in your browser.</p>
+    <p class="lead">Take or choose a clear, front-facing photo. Our scanner reads wrinkles, fine lines, pigmentation, pimples, pores, tone, redness, brightness and texture, and marks what it finds on your photo. Your photo stays in your browser.</p>
   </div>
   <div class="scan">
     <div class="pcol">
@@ -585,7 +587,7 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
         <ul class="signs" id="sSigns"></ul>
         <div class="mono" style="margin-top:var(--sp3)">By zone · evenness</div>
         <div class="zones" id="sZones"></div>
-        <p class="note" style="margin-top:var(--sp2)">This preview measures only what shows in your photo. Lighting, camera, make-up and expression change the results. It does not read acne scars, because small dents need light from the side to show. It is not a medical diagnosis.</p>
+        <p class="note" style="margin-top:var(--sp2)">This preview measures only what shows in your photo. Lighting, camera, make-up and expression change the results. Flushed skin or razor bumps can count as pimples, and glasses as lines. It does not read scars, because small dents need light from the side to show. It is not a medical diagnosis.</p>
         <a class="btn" id="sWhy" href="#treatment" style="margin-top:var(--sp3)">What this means for treatment <span class="arrow" aria-hidden="true">→</span></a>
         <div class="next" id="sNext">
           <div class="mono" id="sNextTag">Full report · opening soon</div>
@@ -630,12 +632,13 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
   <h3 class="h3b">Common skin concerns, and what microneedling may do</h3>
   <div class="reads" id="reads">
     <article class="read glass" data-sign="lines"><span class="low">Seen in your scan</span><h3>Wrinkles</h3><p>Deeper lines around the eyes, mouth and forehead.</p><small>Microneedling may make them look softer</small></article>
-    <article class="read glass" data-read="Smoothness"><span class="low">Linked to your lowest reading</span><h3>Fine lines</h3><p>Shallow lines that show first in dry or sun-exposed skin.</p><small>Microneedling may soften how they look</small></article>
+    <article class="read glass" data-sign="fine"><span class="low">Seen in your scan</span><h3>Fine lines</h3><p>Shallow lines that show first in dry or sun-exposed skin.</p><small>Microneedling may soften how they look</small></article>
     <article class="read glass" data-sign="pores"><span class="low">Seen in your scan</span><h3>Pores</h3><p>Openings that look larger when the skin around them is less firm.</p><small>The free scan marks the ones it can see</small></article>
-    <article class="read glass"><h3>Uneven texture</h3><p>Small dips and rough areas that catch the light.</p><small>Microneedling may make skin look smoother</small></article>
+    <article class="read glass" data-read="Smoothness"><span class="low">Linked to your lowest reading</span><h3>Uneven texture</h3><p>Small dips and rough areas that catch the light.</p><small>Microneedling may make skin look smoother</small></article>
     <article class="read glass" data-sign="spots"><span class="low">Seen in your scan</span><h3>Pigmentation</h3><p>Dark spots and patches from sun, hormones or past breakouts.</p><small>Needling can darken some skin, so ask a professional first</small></article>
     <article class="read glass" data-read="Tone evenness"><span class="low">Linked to your lowest reading</span><h3>Uneven tone</h3><p>Colour that changes from one part of the face to another.</p><small>Microneedling may help tone look more even</small></article>
     <article class="read glass" data-read="Brightness"><span class="low">Linked to your lowest reading</span><h3>Brightness</h3><p>How light or dull the skin looks. The light in the room changes this reading a lot.</p><small>Scan again in soft daylight first</small></article>
+    <article class="read glass wait" data-sign="pimples"><span class="low">Seen in your scan</span><h3>Pimples</h3><p>Small red spots, often on the cheeks, chin and forehead.</p><small>Let them settle first, because needles should not go over them</small></article>
     <article class="read glass wait" data-read="Calmness"><span class="low">Linked to your lowest reading</span><h3>Redness</h3><p>A rash, infection or inflamed spots should settle before any needling.</p><small>A reason to wait and get it checked</small></article>
   </div>
   <div class="care">
@@ -757,7 +760,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P=[
  {id:'v1',name:'VYRA',sub:'Aesthetic microneedling pen with AI skin analysis',img:'vyra/photos/pen.webp',alt:'The VYRA pen in satin gunmetal with a clear blue cartridge',tag:'Flagship device',pts:['Six speed levels on a clear display','Needle length set by a twist ring','Cordless, charges by USB-C'],price:1980},
  {id:'v2',name:'VYRA Cartridge',sub:'Single-use needle cartridge',img:'vyra/photos/cartridges.webp',alt:'Three clear blue VYRA needle cartridges',tag:'Single use',pts:['Locks in with a short twist','A new one for every person and session','Clear guide, so you see the treatment area'],price:25,per:'per piece',bulk:{from:20,price:15}},
- {id:'v3',name:'AEVORO Skin Analysis',sub:'AI scan from a single photo',img:'vyra/photos/aevoro-skin-analysis.webp',alt:'A phone showing the AEVORO skin analysis face map beside the pen',tag:'Try it now',pts:['Free scan reads wrinkles, pigmentation, pores and tone','Full report<span data-soon>, opening soon,</span> adds findings for each area','Free scan photos stay in your browser'],cta:['#skin','Scan your skin']},
+ {id:'v3',name:'AEVORO Skin Analysis',sub:'AI scan from a single photo',img:'vyra/photos/aevoro-skin-analysis.webp',alt:'A phone showing the AEVORO skin analysis face map beside the pen',tag:'Try it now',pts:['Free scan reads wrinkles, fine lines, pigmentation, pimples and pores','Full report<span data-soon>, opening soon,</span> adds findings for each area','Free scan photos stay in your browser'],cta:['#skin','Scan your skin']},
  {id:'v4',name:'AEVORO Robot',sub:'Our robot for the clinic of tomorrow',img:'vyra/photos/aevoro-robot.webp',alt:'Concept picture of the AEVORO Robot, a white and gunmetal clinic robot with a black glass face',tag:'Coming soon',soon:true,pts:['Now in design by the AEVORO team','Full details to be shared before launch','Register to be the first to hear'],cta:['#contact','Notify me','the AEVORO Robot']}
 ];
 const fmt=n=>'RM'+n.toLocaleString('en-US',Number.isInteger(n)?{}:{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -1185,7 +1188,7 @@ function measure(){
   return{overall:cl(ev*.35+red*.25+tex*.25+Math.min(bright,85)*.15+5),bars:[['Tone evenness',ev,'How uniform your skin tone looks across the face.'],['Calmness',red,'Higher means less visible redness.'],['Brightness',bright,'Overall luminosity. Strongly affected by lighting.'],['Smoothness',tex,'Fine texture contrast. Higher means smoother.']],zones};
 }
 
-// Lines, dark spots and pores: read by skin-detail.js in a worker on this device. Nothing is sent anywhere.
+// Wrinkles, fine lines, dark spots, pimples and pores: read by skin-detail.js in a worker on this device. Nothing is sent anywhere.
 const READER=new URL('skin-detail.js',document.baseURI).href;
 async function readDetail(){
   if(!detail||!points)return null;
@@ -1201,11 +1204,14 @@ async function readDetail(){
   try{return (await import(READER)).readSkin(image,pts)}catch(e){return null}
 }
 const SIGNS={
-  lines:{name:'Wrinkles',col:'#35D9F5',few:'Few lines stand out in this photo.',some:'Some lines show on the forehead, between the brows or around the eyes.',many:'Many lines show on the forehead, between the brows or around the eyes.'},
-  spots:{name:'Pigmentation',col:'#FFB02E',few:'Few dark spots stand out in this photo.',some:'Some dark spots, freckles or marks show.',many:'Many dark spots, freckles or marks show.'},
-  pores:{name:'Pores',col:'#2BD47D',few:'Few pores stand out on the nose and cheeks.',some:'Some pores show on the nose and cheeks.',many:'Many pores show on the nose and cheeks.'}
+  lines:{name:'Wrinkles',col:'#35D9F5',none:'Hardly any deeper lines stand out in this photo.',few:'A few deeper lines show in this photo.',some:'Some deeper lines show on the forehead, between the brows or around the eyes.',many:'Many deeper lines show on the forehead, between the brows or around the eyes.'},
+  fine:{name:'Fine lines',col:'#C9A6FF',none:'Hardly any shallow lines show in this photo.',few:'A few shallow lines show in this photo.',some:'Some shallow lines show around the eyes, the forehead or the mouth.',many:'Many shallow lines show around the eyes, the forehead or the mouth.'},
+  spots:{name:'Pigmentation',col:'#FFB02E',none:'Hardly any dark spots stand out in this photo.',few:'A few dark spots or marks show.',some:'Some dark spots, freckles or marks show.',many:'Many dark spots, freckles or marks show.'},
+  pimples:{name:'Pimples',col:'#FF6FA8',none:'Hardly any small red spots stand out in this photo.',few:'A few small red spots show, such as pimples.',some:'Some small red spots show, such as pimples.',many:'Many small red spots show, such as pimples.'},
+  pores:{name:'Pores',col:'#2BD47D',none:'Hardly any pores stand out on the nose and cheeks.',few:'A few pores show on the nose and cheeks.',some:'Some pores show on the nose and cheeks.',many:'Many pores show on the nose and cheeks.'}
 };
-const LEVEL={few:'Few',some:'Some',many:'Many'};
+// Five steps, from skin-detail.js: 0 is the fewest, 4 the most.
+const LEVEL=['Very few','Few','Some','Many','Very many'],BAND=['none','few','some','many','many'];
 let marks=null,look='';
 // Marks what was found on the person's own photo, one kind at a time.
 function drawMarks(){
@@ -1213,17 +1219,17 @@ function drawMarks(){
   for(const b of $('sLook').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k===look);
   if(!marks||!marks[look])return;
   cx.fillStyle=cx.strokeStyle=SIGNS[look].col;cx.shadowColor='rgba(7,20,38,.8)';cx.shadowBlur=2;
-  if(look==='lines')for(const l of marks.lines.marks)for(const [x,y] of l){cx.beginPath();cx.arc(x*W,y*H,1.1,0,7);cx.fill()}
-  if(look==='spots'){cx.lineWidth=1.5;for(const [x,y,r] of marks.spots.marks){cx.beginPath();cx.arc(x*W,y*H,Math.max(3.5,r*W*.9),0,7);cx.stroke()}}
+  if(look==='lines'||look==='fine')for(const l of marks[look].marks)for(const [x,y] of l){cx.beginPath();cx.arc(x*W,y*H,1.1,0,7);cx.fill()}
+  if(look==='spots'||look==='pimples'){cx.lineWidth=1.5;for(const [x,y,r] of marks[look].marks){cx.beginPath();cx.arc(x*W,y*H,Math.max(3.5,r*W*.9),0,7);cx.stroke()}}
   if(look==='pores')for(const [x,y] of marks.pores.marks){cx.beginPath();cx.arc(x*W,y*H,1.2,0,7);cx.fill()}
 }
 function showSigns(d){
-  const why=k=>k==='pores'&&d&&d.pores.seen>=.5?'This photo is not sharp enough up close. Try your phone\u2019s main camera, or fill the oval.':'Hair, glasses, shadow or glare hides too much of the skin here.';
-  $('sSigns').innerHTML=Object.entries(SIGNS).map(([k,s])=>{const v=d&&d[k].level;return`<li data-k="${k}" data-level="${v||'none'}"><b>${s.name}</b><span class="lv">${v?LEVEL[v]:'Not read'}</span><i class="lvb" aria-hidden="true"><u></u><u></u><u></u></i><small>${v?s[v]:d?why(k):'This browser could not read the fine detail.'}</small></li>`}).join('');
-  const can=d?Object.keys(SIGNS).filter(k=>d[k].level&&d[k].marks.length):[];
+  const why=k=>d[k].small?'Your face is too small in this photo to see pores. Come closer and fill the oval, or use your phone\u2019s main camera.':'Hair, glasses, shadow or glare hides too much of the skin here.';
+  $('sSigns').innerHTML=Object.entries(SIGNS).map(([k,s])=>{const v=d?d[k].level:null,n=v===null?0:d[k].marks.length;return`<li data-k="${k}" data-level="${v===null?'none':v}"><b>${s.name}</b><span class="lv">${v===null?'Not read':LEVEL[v]}</span><i class="lvb" aria-hidden="true">${'<u></u>'.repeat(5)}</i><small>${v===null?d?why(k):'This browser could not read the fine detail.':s[BAND[v]]+(n?` ${n} marked on your photo.`:'')}</small></li>`}).join('');
+  const can=d?Object.keys(SIGNS).filter(k=>d[k].level!==null&&d[k].marks.length):[];
   marks=d;$('sLook').hidden=!can.length;
   $('sLook').innerHTML='<span>Show on photo</span>'+can.map(k=>`<button type="button" data-k="${k}" style="--c:${SIGNS[k].col}">${SIGNS[k].name}</button>`).join('');
-  const rank={many:2,some:1,few:0};look=can.slice().sort((a,b)=>rank[d[b].level]-rank[d[a].level])[0]||'';drawMarks();
+  look=can.slice().sort((a,b)=>d[b].level-d[a].level)[0]||'';drawMarks();
 }
 $('sLook').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;look=look===b.dataset.k?'':b.dataset.k;drawMarks()});
 addEventListener('resize',()=>{if(marks&&!running)drawMarks()});
@@ -1268,7 +1274,7 @@ function done(res,fine){
   $('sBars').innerHTML=res.bars.map(([n,v,h])=>`<div class="mbar"><span>${n}</span><i><u data-w="${v}"></u></i><b>${v}</b><small>${h}</small></div>`).join('');
   $('sZones').innerHTML=res.zones.map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join('');
   showSigns(fine);
-  res.signs=fine?{lines:fine.lines.level,spots:fine.spots.level,pores:fine.pores.level}:{};
+  res.signs=fine?Object.fromEntries(Object.keys(SIGNS).map(k=>[k,fine[k].level])):{};
   dispatchEvent(new CustomEvent('aevoro:scan',{detail:res}));
   requestAnimationFrame(()=>{$('sRing').style.strokeDashoffset=327*(1-res.overall/100);document.querySelectorAll('.mbar u').forEach(u=>u.style.width=u.dataset.w+'%')});
   if(innerWidth<900)$('sReport').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
@@ -1300,7 +1306,8 @@ draw();fromEmail();
 <script type="module" src="stage.js"></script>
 <script type="module" src="vyra/skin.js"></script>
 <script type="module" src="vyra/dna.js"></script>
-<script type="module" src="vyra/cursor.js"></script>
+<script type="module" src="vyra/robot-pointer.js"></script>
+<script type="module" src="vyra/cells.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
