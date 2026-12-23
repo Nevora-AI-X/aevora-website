@@ -183,7 +183,7 @@ const SPOT = [.0045, .007, .011], PORE = [.0022, .003];
 const isSpot = d => d.c[1] > .07 && d.c[0] > 0 && d.c[2] > d.c[0] * 1.2 && d.v > 3 * d.noise;
 const spotsIn = (f, bits, light) => findDots(f, SPOT, bits, .012, light).map(d => ({ ...d, c: ringOf(f, d).map(v => light ? -v : v) })).filter(isSpot);
 
-// Where few, some and many begin. Set on one group of faces, then checked on others (see README).
+// Where few, some and many begin. Set on one group of faces (see README).
 export const CUTS = { lines: [.3, .7], spots: [6, 14], pores: [300, 1000] };
 export const PORE_FACE = 550; // pores need at least this many pixels across the face
 const LEVELS = ['few', 'some', 'many'], WEIGHT = { underR: .3, underL: .3 }; // everyone has some creases under the eyes

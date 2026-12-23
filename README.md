@@ -9,14 +9,14 @@ Third-party libraries in lib/: GSAP (GreenSock standard license).
 
 `skin-detail.js` finds visible lines, dark spots and pores with plain pixel measurements, in a worker in the visitor's browser. No photo leaves the device and there is no paid service. `index.html` shows each one as Few, Some, Many or "Not read", and marks it on the photo.
 
-Limits were set on 53 public photos of faces and then checked on 94 others, each rated by eye before the scan's answer was seen (Open Images, at up to about 1,000 pixels across the face). Results on those 94, counting only faces the scan could read:
+Tested on public photos of faces (Open Images, up to about 1,000 pixels across the face), each rated by eye before the scan's answer was seen. 147 photos were used while the rules and limits were set. The finished code was then run once on 43 new photos, counting only faces it could read:
 
-| Reading | Faces where it is clearly present | Faces where it is not |
-| --- | --- | --- |
-| Wrinkles | 26: 22 Many, 4 Some, 0 Few | 29: 21 Few, 7 Some, 1 Many |
-| Pigmentation | 8: 6 Many, 1 Some, 1 Few | 58: 48 Few, 7 Some, 3 Many |
-| Pores (39 of the sharpest photos) | 5: 4 Many, 1 Some, 0 Few | 25: 19 Few, 4 Some, 2 Many |
+| Reading | Rated clearly present | Rated slight | Rated absent |
+| --- | --- | --- | --- |
+| Wrinkles | 4: 4 Many | 12: 5 Many, 3 Some, 4 Few | 21: 16 Few, 4 Some, 1 Many |
+| Pigmentation | 1: 1 Some | 9: 3 Some, 6 Few | 32: 26 Few, 6 Some |
+| Pores | none readable | 2: 1 Some, 1 Few | 4: 3 Few, 1 Many |
 
-On an earlier group rated from smaller pictures, pores matched less well (5 of 15 faces rated "none" came back as Many), so pores are the least certain reading. They need at least 550 pixels across the face, otherwise the page says "Not read". The pigmentation rule was adjusted using the first 54 of the 94 photos, so only the last 40 are a fully separate check for it. The ratings were made by Claude, not a dermatologist.
+On the 147 earlier photos, faces rated clearly spotted came back 13 Many, 1 Some, 2 Few. Pores were rated properly on 40 sharp close photos: 4 of 5 clear cases came back Many, and 19 of 25 faces without came back Few. Pores are the least certain reading, and need at least 550 pixels across the face; below that the page says "Not read". The ratings were made by Claude, not a dermatologist.
 
 Acne scars are not read. Too few labelled front-facing photos exist to test it, and dents need light from the side, while the scan asks for even light. Don't add a claim for it without a test.
