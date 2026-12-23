@@ -1,10 +1,10 @@
-// Finds visible lines, dark spots and pores in a face photo. Plain pixel measurements, run in the browser:
+// Finds wrinkles, fine lines, dark spots, pimples (small red spots) and pores in a face photo. Plain pixel measurements, run in the browser:
 // nothing is uploaded and no outside service is used. Every length is relative to the width of the face,
 // so the same face reads alike in a small and a large photo.
 //
 // readSkin({data,width,height}, points): RGBA pixels and MediaPipe's 478 face points (0 to 1 across the picture).
 
-// Areas of the face, as MediaPipe point numbers; [a, b, t] is a point part of the way from a to b. Eyes, brows, lips, nostrils and beard areas are left out.
+// Areas of the face, as MediaPipe point numbers; [a, b, t] is a point part of the way from a to b. Eyes, brows, lips and nostrils are left out.
 export const AREAS = {
   forehead: [[54, 68, .7], [103, 104, .5], [67, 69, .4], [109, 108, .4], [10, 151, .4], [338, 337, .4], [297, 299, .4], [332, 333, .5], [284, 298, .7], 293, 334, 296, 336, 9, 107, 66, 105, 63],
   frown: [107, 9, 336, 285, 8, 55],
@@ -14,6 +14,11 @@ export const AREAS = {
   underL: [261, 448, 449, 450, 451, 452, 350, 349, 348, 347, 346, 340],
   cheekR: [116, 117, 118, 119, 100, 142, 203, 206, 207, 187, 147, 123],
   cheekL: [345, 346, 347, 348, 329, 371, 423, 426, 427, 411, 376, 352],
+  lowR: [147, 187, 207, 216, 212, 202, 211, 170, 169, 135, 138, 215, 177],
+  lowL: [376, 411, 427, 436, 432, 422, 431, 395, 394, 364, 367, 435, 401],
+  chin: [202, 204, 194, 201, 200, 421, 418, 424, 422, 431, 395, 369, 175, 140, 170, 211],
+  smileR: [129, 203, 206, 216, 212, 186, 92, 165],
+  smileL: [358, 423, 426, 436, 432, 410, 322, 391],
   nose: [122, 6, 351, 412, 399, 437, 420, 360, 275, 4, 45, 131, 198, 217, 174, 188]
 };
 
@@ -126,9 +131,10 @@ function findLines(f) {
     if (m & up) return a > 50;
     if (m & BIT.forehead) return a < 35;
     if (m & side) return a < 60;
+    if (m & (BIT.smileR | BIT.smileL)) return a > 25; // the fold from the nose to the mouth
     return !!(m & under) && a < 60;
   };
-  const LO = .010, HI = .022, ridge = new Uint8Array(n);
+  const LO = .006, HI = .012, ridge = new Uint8Array(n);
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
     const i = y * W + x, v = best[i]; if (v < LO || v > .3 || !okDir(i, dir[i])) continue;
     const dx = Math.round(Math.cos(dir[i])), dy = Math.round(Math.sin(dir[i]));
@@ -141,32 +147,36 @@ function findLines(f) {
     while (st.length) { const i = st.pop(); px.push(i); for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const j = i + dy * W + dx; if (j >= 0 && j < n && ridge[j] && !seen[j]) { seen[j] = 1; st.push(j); } } }
     let ax = 1e9, bx = 0, ay = 1e9, by = 0, sum = 0; const where = {};
     for (const i of px) { const x = i % W, y = i / W | 0; ax = Math.min(ax, x); bx = Math.max(bx, x); ay = Math.min(ay, y); by = Math.max(by, y); sum += best[i]; for (const k of NAMES) if (area[i] & BIT[k]) where[k] = (where[k] || 0) + 1; }
-    const len = Math.hypot(bx - ax, by - ay); if (len < F * .035 || px.length < len * .6) continue;
+    const len = Math.hypot(bx - ax, by - ay); if (len < F * .025 || px.length < len * .6) continue;
     lines.push({ len: len / F, depth: sum / px.length, area: Object.entries(where).sort((p, q) => q[1] - p[1])[0][0], px });
   }
   return lines;
 }
 
-// Round marks darker than the skin around them.
+// The same picture seen at several mark sizes.
+const layers = (Y, f, sizes) => sizes.map(s => Math.max(.8, f.F * s)).map(s => ({ s, ...curve(Y, f.W, f.H, s) }));
+
+// Round marks darker than the skin around them, or lighter ones with light set.
 function findDots(f, sizes, bits, min, light) {
-  const { W, H, F, area } = f, Y = light ? f.Y.map(v => -v) : f.Y, dots = [];
-  for (const s of sizes) {
-    const L = { s: Math.max(.8, F * s), ...curve(Y, W, H, Math.max(.8, F * s)) }, at = {};
-    for (let i = 0; i < area.length; i += 3) if (area[i] & bits) (at[area[i]] ||= []).push(Math.abs(L.k1[i] + L.k2[i]) / 2);
+  const { W, H, area } = f, dots = [], K1 = light ? 'k2' : 'k1', K2 = light ? 'k1' : 'k2', q = light ? -1 : 1;
+  for (const L of sizes) {
+    const k1 = L[K1], k2 = L[K2], at = {}; // for light marks both curvatures change sign and swap places
+    for (let i = 0; i < area.length; i += 3) if (area[i] & bits) (at[area[i]] ||= []).push(Math.abs(k1[i] + k2[i]) / 2);
     const rough = {}; for (const k in at) rough[k] = median(at[k]) / .6745;
     const r = Math.max(1, Math.round(L.s));
     for (let y = r + 1; y < H - r - 1; y++) for (let x = r + 1; x < W - r - 1; x++) {
       const i = y * W + x; if (!(area[i] & bits)) continue;
-      const v = (L.k1[i] + L.k2[i]) / 2; if (v < min || L.k2[i] < .45 * L.k1[i]) continue;
-      let top = true; for (let dy = -r; dy <= r && top; dy++) for (let dx = -r; dx <= r; dx++) { const j = i + dy * W + dx; if (j !== i && (L.k1[j] + L.k2[j]) / 2 > v) { top = false; break; } }
+      const v = q * (k1[i] + k2[i]) / 2; if (v < min || q * k2[i] < .45 * q * k1[i]) continue;
+      let top = true; for (let dy = -r; dy <= r && top; dy++) for (let dx = -r; dx <= r; dx++) { const j = i + dy * W + dx; if (j !== i && q * (k1[j] + k2[j]) / 2 > v) { top = false; break; } }
       if (!top) continue;
-      dots.push({ x, y, r: L.s * 1.6, v, area: NAMES.find(k => area[i] & BIT[k] & bits), noise: rough[area[i]], i });
+      dots.push({ x, y, r: L.s * 1.6, v, noise: rough[area[i]] });
     }
   }
   dots.sort((a, b) => b.v - a.v);
   const keep = []; for (const d of dots) if (!keep.some(k => Math.hypot(k.x - d.x, k.y - d.y) < Math.max(k.r, d.r) * 1.3)) keep.push(d);
   return keep;
 }
+
 // How much darker the middle is than a ring around it, for each colour.
 function ringOf(f, d) {
   const { W, H, lr, lg, lb } = f, a = [0, 0, 0], b = [0, 0, 0]; let n = 0, m = 0; const R = Math.ceil(d.r * 2.4);
@@ -179,40 +189,56 @@ function ringOf(f, d) {
 
 // Dots in a photo are partly camera grain. Grain makes as many light dots as dark ones; freckles, spots and
 // pores are only dark. So light dots are counted too, and taken off the total.
-const SPOT = [.0045, .007, .011], PORE = [.0022, .003];
-const isSpot = d => d.c[1] > .07 && d.c[0] > 0 && d.c[2] > d.c[0] * 1.2 && d.v > 3 * d.noise;
-const spotsIn = (f, bits, light) => findDots(f, SPOT, bits, .012, light).map(d => ({ ...d, c: ringOf(f, d).map(v => light ? -v : v) })).filter(isSpot);
+const SPOT = [.0045, .007, .011], PIMPLE = [.01, .014, .02], PORE = [.0022, .003];
+// Brown marks darken blue most and red a little. Pimples darken green and blue but hardly red.
+const isSpot = d => d.c[1] > .04 && d.c[0] > 0 && d.c[2] > d.c[0] && d.v > 2.5 * d.noise;
+const isPimple = d => d.c[1] - d.c[0] > .045 && d.c[0] < .7 * d.c[1] && d.c[2] < 2.2 * d.c[1] && d.v > 4.5 * d.noise;
+const pick = (f, sizes, bits, min, ok, light) => findDots(f, sizes, bits, min, light).map(d => ({ ...d, c: ringOf(f, d).map(v => light ? -v : v) })).filter(ok);
 
-// Where few, some and many begin. Set on one group of faces (see README).
-export const CUTS = { lines: [.3, .7], spots: [6, 14], pores: [300, 1000] };
-export const PORE_FACE = 550; // pores need at least this many pixels across the face
-const LEVELS = ['few', 'some', 'many'], WEIGHT = { underR: .3, underL: .3 }; // everyone has some creases under the eyes
-const level = (v, c) => LEVELS[(v >= c[0]) + (v >= c[1])];
+// Where each of the five steps begins, from "very few" up. Set on one group of faces (see README).
+export const CUTS = { lines: [.15, .35, .7, 1.3], fine: [.15, .35, .6, .95], spots: [2, 5, 12, 25], pimples: [.3, .8, 1.4, 2.2], pores: [80, 250, 650, 1400] };
+export const PORE_FACE = 480; // pores need at least this many pixels across the face
+const DEEP = .03, FINE = .016; // how dark a line is: from FINE up it is a fine line, from DEEP up a wrinkle
+// Only as many marks are shown as there are dark ones beyond the light ones, strongest first, so grain is not circled.
+const best = (dark, pale) => dark.slice().sort((a, b) => b.v / b.noise - a.v / a.noise).slice(0, Math.max(0, dark.length - pale.length));
+const FEW = ['lines', 'fine', 'spots', 'pimples']; // four marks or more are never "very few"
+const step = (v, c) => c.filter(x => v >= x).length;
 
 export function readSkin(src, points) {
-  const f = prepare(src, points, 640), seen = names => { // how much of these areas is clear skin
+  const f = prepare(src, points, 640), bitsOf = a => a.reduce((m, k) => m | BIT[k], 0), size = f.F ** 2;
+  const seen = names => { // how much of these areas is clear skin
     let a = 0, b = 0;
     for (const k of names) { const m = new Uint16Array(f.W * f.H); fill(outline(k, f.P), f.W, f.H, m, 1); for (let i = 0; i < m.length; i++) if (m[i]) { b++; if (f.area[i]) a++; } }
     return b ? a / b : 0;
   };
-  const dotAreas = ['forehead', 'cheekR', 'cheekL', 'nose', 'underR', 'underL'], poreAreas = ['cheekR', 'cheekL', 'nose'], bitsOf = a => a.reduce((m, k) => m | BIT[k], 0);
-  const out = { faceWidth: Math.round(f.native) };
+  const main = ['forehead', 'cheekR', 'cheekL', 'nose', 'underR', 'underL'], poreAreas = ['cheekR', 'cheekL', 'nose'], out = { faceWidth: Math.round(f.native) };
+  const say = (name, score, s, marks) => out[name] = { score, seen: s, level: s < .5 ? null : Math.max(step(score, CUTS[name]), marks.length > 3 && FEW.includes(name) ? 1 : 0), marks };
 
-  const lines = findLines(f).filter(l => l.depth > .02), lineScore = lines.reduce((s, l) => s + l.len * (WEIGHT[l.area] || 1), 0);
+  const lines = findLines(f), long = a => a.reduce((s, l) => s + l.len, 0), path = l => l.px.map(i => f.back([i % f.W, i / f.W | 0]));
+  const smile = l => l.area === 'smileR' || l.area === 'smileL', deep = lines.filter(l => l.depth > DEEP && !smile(l)), fine = lines.filter(l => l.depth > FINE && l.depth <= DEEP && l.len > .035);
   const lineSeen = seen(['forehead', 'frown', 'eyeR', 'eyeL']);
-  out.lines = { score: lineScore, seen: lineSeen, level: lineSeen < .5 ? null : level(lineScore, CUTS.lines), marks: lines.map(l => l.px.map(i => f.back([i % f.W, i / f.W | 0]))) };
+  say('lines', long(deep), lineSeen, deep.map(path));
+  say('fine', long(fine), lineSeen, fine.map(path));
 
-  const sb = bitsOf(dotAreas), dark = spotsIn(f, sb), pale = spotsIn(f, sb, true), sum = a => a.reduce((s, d) => s + d.c[1], 0);
-  const spotScore = (sum(dark) - sum(pale)) / Math.max(.05, count(f, sb) / f.F ** 2), spotSeen = seen(dotAreas);
-  out.spots = { score: spotScore, seen: spotSeen, level: spotSeen < .5 ? null : level(spotScore, CUTS.spots), marks: dark.map(d => [...f.back([d.x, d.y]), d.r / f.native]) };
+  // The lower face counts too, unless a beard or stubble makes it much rougher than the cheeks.
+  const dark = layers(f.Y, f, SPOT), rough = k => { const v = []; for (let i = 0; i < f.area.length; i++) if (f.area[i] & BIT[k]) v.push(Math.abs(dark[0].k1[i] + dark[0].k2[i])); return median(v); };
+  const usual = [...poreAreas.map(rough)].sort((a, b) => a - b)[1], smooth = ['lowR', 'lowL', 'chin'].filter(k => rough(k) < 2.2 * usual);
+  const red = layers(f.lg.map((v, i) => v - f.lr[i]), f, PIMPLE), pb = bitsOf(['forehead', 'cheekR', 'cheekL', 'nose', ...smooth]);
+  const pimples = pick(f, red, pb, .008, isPimple), notRed = pick(f, red, pb, .008, isPimple, true), redness = a => a.reduce((s, d) => s + d.c[1] - d.c[0], 0);
+  const mark = d => [...f.back([d.x, d.y]), d.r / f.native], dotSeen = seen(main);
+  say('pimples', (redness(pimples) - redness(notRed)) / Math.max(.08, count(f, pb) / size), dotSeen, best(pimples, notRed).map(mark));
+
+  const sb = bitsOf([...main, 'eyeR', 'eyeL', ...smooth]), own = d => !pimples.some(p => Math.hypot(p.x - d.x, p.y - d.y) < p.r), sum = a => a.reduce((s, d) => s + d.c[1], 0);
+  const spots = pick(f, dark, sb, .006, isSpot).filter(own), pale = pick(f, dark, sb, .006, isSpot, true);
+  say('spots', (sum(spots) - sum(pale)) / Math.max(.05, count(f, sb) / size), dotSeen, best(spots, pale).map(mark));
 
   const poreSeen = seen(poreAreas);
-  if (f.native < PORE_FACE || poreSeen < .5) out.pores = { score: null, seen: poreSeen, level: null, marks: [] };
+  if (f.native < PORE_FACE) out.pores = { score: null, seen: poreSeen, level: null, small: true, marks: [] };
   else {
-    const h = f.native > 660 ? prepare(src, points, 1000) : f, pb = bitsOf(poreAreas), k = h.F / f.F, big = dark.map(d => [(d.x + .5) * k, (d.y + .5) * k, d.r * k * 1.1]);
-    const small = light => findDots(h, PORE, pb, .015, light).filter(d => !big.some(b => Math.hypot(b[0] - d.x, b[1] - d.y) < b[2]));
-    const holes = small(false), score = (holes.length - small(true).length / 2) / Math.max(.05, count(h, pb) / h.F ** 2);
-    out.pores = { score, seen: poreSeen, level: level(score, CUTS.pores), marks: holes.map(d => h.back([d.x, d.y])) };
+    const h = f.native > 660 ? prepare(src, points, 1000) : f, hb = bitsOf(poreAreas), k = h.F / f.F, big = [...spots.filter(d => d.c[1] > .07), ...pimples].map(d => [(d.x + .5) * k, (d.y + .5) * k, d.r * k * 1.1]);
+    const at = layers(h.Y, h, PORE), small = light => findDots(h, at, hb, .015, light).filter(d => !big.some(b => Math.hypot(b[0] - d.x, b[1] - d.y) < b[2]));
+    const holes = small(false), grain = small(true);
+    say('pores', (holes.length - grain.length / 2) / Math.max(.05, count(h, hb) / h.F ** 2), poreSeen, best(holes, grain.slice(grain.length >> 1)).map(d => h.back([d.x, d.y])));
   }
   return out;
 }

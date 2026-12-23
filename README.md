@@ -9,18 +9,25 @@ Third-party libraries in lib/: GSAP (GreenSock standard license).
 
 The AEVORO app is still private, so the scan result says "opening soon" and offers the enquiry form instead of Register and Sign in. When the app opens to everyone, set `APP_OPEN` to `true` in `index.html`.
 
-## Free skin scan: wrinkles, pigmentation and pores
+## Free skin scan: wrinkles, fine lines, pigmentation, pimples and pores
 
-`skin-detail.js` finds visible lines, dark spots and pores with plain pixel measurements, in a worker in the visitor's browser. No photo leaves the device and there is no paid service. `index.html` shows each one as Few, Some, Many or "Not read", and marks it on the photo.
+`skin-detail.js` finds these with plain pixel measurements, in a worker in the visitor's browser. No photo leaves the device and there is no paid service. `index.html` shows each one in five steps, from "Very few" to "Very many", or "Not read", says how many it marked, and marks them on the photo. Four marks or more are never called "Very few". The lower cheeks and chin are read too, unless a beard or stubble covers them.
 
-Tested on public photos of faces (Open Images, up to about 1,000 pixels across the face), each rated by eye before the scan's answer was seen. 147 photos were used while the rules and limits were set. The finished code was then run once on 43 new photos, counting only faces it could read:
+Tested on public photos, each rated by eye by Claude, not a dermatologist. 191 faces from Open Images and 25 photos of acne from SCIN were used while the rules and limits were set. The finished rules were then run on photos not used before: 30 faces from Open Images, and 10 face photos with red spots from SCIN. "Not read" answers are left out:
 
 | Reading | Rated clearly present | Rated slight | Rated absent |
 | --- | --- | --- | --- |
-| Wrinkles | 4: 4 Many | 12: 5 Many, 3 Some, 4 Few | 21: 16 Few, 4 Some, 1 Many |
-| Pigmentation | 1: 1 Some | 9: 3 Some, 6 Few | 32: 26 Few, 6 Some |
-| Pores | none readable | 2: 1 Some, 1 Few | 4: 3 Few, 1 Many |
+| Wrinkles | 4: 2 Very many, 2 Few | 7: 1 Many, 4 Some, 2 Few | 14: 1 Very many, 1 Many, 3 Some, 2 Few, 7 Very few |
+| Fine lines | 2: 1 Few, 1 Very few | 15: 1 Very many, 3 Many, 8 Some, 3 Few | 8: 1 Some, 4 Few, 3 Very few |
+| Pigmentation | none | 9: 1 Very many, 3 Some, 2 Few, 3 Very few | 21: 3 Some, 10 Few, 8 Very few |
+| Pimples | 10: 5 Very many, 2 Many, 2 Some, 1 Very few | none | 30: 3 Some, 6 Few, 21 Very few |
 
-On the 147 earlier photos, faces rated clearly spotted came back 13 Many, 1 Some, 2 Few. Pores were rated properly on 40 sharp close photos: 4 of 5 clear cases came back Many, and 19 of 25 faces without came back Few. Pores are the least certain reading, and need at least 550 pixels across the face; below that the page says "Not read". The ratings were made by Claude, not a dermatologist.
+Known weak points:
 
-Acne scars are not read. Too few labelled front-facing photos exist to test it, and dents need light from the side, while the scan asks for even light. Don't add a claim for it without a test.
+- Glasses can count as lines. Deep wrinkles count as wrinkles, so a deeply lined face can show few fine lines.
+- Flushed skin can count as pimples: two flushed cheeks without spots came back Many.
+- The SCIN photos have black boxes over the eyes, so the skin area and face width were set by hand for them. That is easier than a real scan.
+- Pores are the least certain, and the new photos were too small to test them. Shrinking 89 sharp photos showed that they still read well at 480 pixels across the face but not at 420, so below 480 the page says "Not read".
+
+Scars are not read. Only two or three usable labelled photos were found, too few to test it, and dents need light from the side, while the scan asks for even light. Don't add a claim for it without a test.
+
