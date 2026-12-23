@@ -420,10 +420,12 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
 
 /* not available yet: a greyed picture and a bold label */
 .card.soon .media img{filter:grayscale(1) contrast(.82) brightness(1.04);opacity:.62}.card.soon .concept{font-weight:700;color:var(--ink);border:1.5px solid var(--ink)}
-/* the small pen that follows the mouse (vyra/cursor.js) */
-.mpen,.mcell{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}
-.mpen{z-index:36;width:112px;height:91px;margin:-87px 0 0 -4px;transform-origin:4px 87px;opacity:0;transition:opacity .3s}.mpen.on{opacity:1}.mpen.on.soft{opacity:.22}
-.mpen img{display:block;width:100%;height:100%;transform-origin:4px 87px;transition:transform .18s ease;filter:drop-shadow(5px 9px 7px rgba(7,20,38,.28))}.mpen.press img{transform:translate(-4px,4px)}
+/* the mini robot that takes the place of the mouse arrow (vyra/robot-pointer.js) */
+.robot-pointer{position:fixed;left:0;top:0;width:340px;height:340px;z-index:2147483000;pointer-events:none;visibility:hidden;margin:0;will-change:transform}
+.robot-pointer.on{visibility:visible}
+.robot-on,.robot-on *{cursor:none!important}
+/* glowing cells and DNA beads behind the mouse (vyra/cells.js) */
+.mcell{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}
 .mcell{z-index:35;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;opacity:0;background:radial-gradient(circle at 56% 58%,rgba(84,100,214,.85) 0 20%,rgba(104,150,236,.35) 27%,transparent 29%),radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 7%,transparent 20%),radial-gradient(circle,rgba(139,217,255,.30) 0 56%,rgba(22,139,255,.62) 68%,rgba(139,217,255,.28) 71%);box-shadow:0 0 14px rgba(53,176,255,.6)}
 .mcell.bead{background:radial-gradient(circle at 34% 28%,#E9F6FF 0 8%,#5FA8F0 34%,#1C5FC4 78%)}
 
@@ -1202,7 +1204,8 @@ draw();
 <script type="module" src="stage.js"></script>
 <script type="module" src="vyra/skin.js"></script>
 <script type="module" src="vyra/dna.js"></script>
-<script type="module" src="vyra/cursor.js"></script>
+<script type="module" src="vyra/robot-pointer.js"></script>
+<script type="module" src="vyra/cells.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
