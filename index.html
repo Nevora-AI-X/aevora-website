@@ -388,7 +388,15 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
 .lbl.pin{width:28px;height:28px;padding:0;font-size:12px}.lbl.pin::after{content:"";position:absolute;inset:-8px}
 .lbl.pin{overflow:visible}
 .parts button{gap:8px;padding:0 14px 0 10px}.parts i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(139,217,255,.14);font:500 11.5px var(--mono);color:var(--iceblue)}
-.specs .tbc{color:#8FA3BC!important}
+.panel.none .picked{display:none}
+/* the six speed levels */
+.speeds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;align-items:end;margin-top:32px;padding:26px}
+.speeds h3{font-size:24px;margin:10px 0 6px}.speeds p{margin:0;color:#C9D5E4;font-size:15px}
+.speeds ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.speeds li{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:170px}
+.speeds li i{order:1;width:100%;max-width:72px;height:calc(var(--v)*1.1px);border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--cyan),var(--blue))}
+.speeds li b{order:2;font:500 18px var(--display);color:#fff}.speeds li>span{font:500 13px var(--mono);color:var(--ti)}
+@media(max-width:760px){.speeds{grid-template-columns:minmax(0,1fr);padding:22px 18px}.speeds ol{gap:8px}}
 .xbox+.parts{margin-top:20px}.xbox .panel{align-self:start}
 .ctrl button{white-space:nowrap}
 @media(min-width:981px){.xcanvas{height:clamp(480px,46vw,640px);min-height:0}.xbox .panel{height:100%}}
@@ -488,18 +496,19 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
         <button id="bExplore">Guided tour</button><button id="bSeparate">Separate</button><button id="bReassemble">Reassemble</button>
       </div>
     </div>
-    <div class="panel glass" id="panel" aria-live="polite">
+    <div class="panel glass none" id="panel" aria-live="polite">
       <div class="mono" id="pIdx">Component</div>
       <h3 id="pName">Select a component</h3>
       <dl>
         <div><dt>Function</dt><dd id="pFn">Press Separate, then choose any part of the pen, or pick one from the list.</dd></div>
-        <div><dt>Engineering</dt><dd id="pEng">–</dd></div>
-        <div><dt>Benefit</dt><dd id="pBen">–</dd></div>
+        <div class="picked"><dt>Engineering</dt><dd id="pEng"></dd></div>
+        <div class="picked"><dt>Benefit</dt><dd id="pBen"></dd></div>
       </dl>
-      <table class="specs" id="pSpecs"><tbody><tr><td>Specifications</td><td>Shown per part</td></tr></tbody></table>
+      <table class="specs picked" id="pSpecs"><tbody></tbody></table>
     </div>
   </div>
   <div class="parts" id="partBtns" role="group" aria-label="Parts of the pen"></div>
+  <div class="speeds glass" id="speeds"><div><div class="mono">Speed</div><h3>Six speed levels</h3><p>Each level as a share of full speed. The display shows the level you choose.</p></div><ol><li style="--v:20"><b><span class="sr">Level </span>1</b><i aria-hidden="true"></i><span>20%</span></li><li style="--v:40"><b><span class="sr">Level </span>2</b><i aria-hidden="true"></i><span>40%</span></li><li style="--v:50"><b><span class="sr">Level </span>3</b><i aria-hidden="true"></i><span>50%</span></li><li style="--v:60"><b><span class="sr">Level </span>4</b><i aria-hidden="true"></i><span>60%</span></li><li style="--v:90"><b><span class="sr">Level </span>5</b><i aria-hidden="true"></i><span>90%</span></li><li style="--v:100"><b><span class="sr">Level </span>6</b><i aria-hidden="true"></i><span>100%</span></li></ol></div>
 </div></section>
 
 <section class="band" id="pillars"><div class="wrap">
@@ -653,7 +662,7 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
     <p class="lead" style="margin:0;max-width:44ch">One flagship device, its single-use cartridges and the skin analysis that guides them. Buying for a salon or aesthetic clinic? <a href="#contact">Contact our partner team</a>.</p>
   </div>
   <div class="grid" id="cards"></div>
-  <p class="note" style="margin-top:22px">Pictures are computer renders of the VYRA device. The AEVORO Robot is a concept picture. Final finish and contents will be confirmed before launch.</p>
+  <p class="note" style="margin-top:22px">Pictures are computer renders of the VYRA device. The AEVORO Robot is a concept picture.</p>
 </div></section>
 
 <section class="band" id="newsletter"><div class="wrap split">

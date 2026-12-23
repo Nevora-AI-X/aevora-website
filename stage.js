@@ -56,10 +56,10 @@ if (canvas && box) {
   function select(key) {
     S.sel = key; const P = PARTS.find(p => p.key === key), tb = $('pSpecs').tBodies[0]; tb.textContent = '';
     for (const k of keys) btn[k].classList.toggle('on', k === key);
-    closeUp(P); labels();
-    if (!P) { text('pIdx', 'Component'); text('pName', 'Select a component'); text('pFn', 'Press Separate, then choose any part of the pen, or pick one from the list.'); text('pEng', '–'); text('pBen', '–'); return; }
+    $('panel').classList.toggle('none', !P); closeUp(P); labels();
+    if (!P) { text('pIdx', 'Component'); text('pName', 'Select a component'); text('pFn', 'Press Separate, then choose any part of the pen, or pick one from the list.'); return; }
     text('pIdx', `Part ${PARTS.indexOf(P) + 1} of ${PARTS.length}${P.inside ? ' · inside, illustrated' : ''}`); text('pName', P.name); text('pFn', P.fn); text('pEng', P.eng); text('pBen', P.ben); stage(P.name);
-    for (const [a, b] of P.specs) { const r = tb.insertRow(); r.insertCell().textContent = a; const c = r.insertCell(); c.textContent = b; if (b === 'To confirm') c.className = 'tbc'; }
+    for (const [a, b] of P.specs) { const r = tb.insertRow(); r.insertCell().textContent = a; r.insertCell().textContent = b; }
   }
 
   const buttons = id => ['bExplore', 'bSeparate', 'bReassemble'].forEach(b => $(b).classList.toggle('on', b === id));
