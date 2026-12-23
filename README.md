@@ -5,6 +5,10 @@ Live at https://aevoroscience.com (GitHub Pages, custom domain set by the CNAME 
 
 Third-party libraries in lib/: GSAP (GreenSock standard license).
 
+## Full report: opening soon
+
+The AEVORO app is still private, so the scan result says "opening soon" and offers the enquiry form instead of Register and Sign in. When the app opens to everyone, set `APP_OPEN` to `true` in `index.html`.
+
 ## Free skin scan: wrinkles, pigmentation and pores
 
 `skin-detail.js` finds visible lines, dark spots and pores with plain pixel measurements, in a worker in the visitor's browser. No photo leaves the device and there is no paid service. `index.html` shows each one as Few, Some, Many or "Not read", and marks it on the photo.
