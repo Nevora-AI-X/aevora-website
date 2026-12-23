@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="site.webmanifest">
-<meta name="claude:search" content="A futuristic medical technology website for AEVORO and its flagship device, the VYRA microneedling pen, in ice white and deep navy with electric blue highlights. The hero shows the pen on pale stone in front of a slowly turning DNA strand that opens into cells under the mouse; an interactive view takes the pen apart into ten labelled parts, explains each one and puts it back together. Visitors can scan their skin from a photo, see close-up pictures of how microneedling works, browse the device range and send an enquiry.">
+<meta name="claude:search" content="A futuristic medical technology website for AEVORO and its flagship device, the VYRA microneedling pen, in ice white and deep navy with electric blue highlights. The hero shows the pen on pale stone in front of a slowly turning DNA strand that opens into cells under the mouse; an interactive view takes the pen apart into ten labelled parts, explains each one and puts it back together. Visitors can scan their skin from a photo, see close-up pictures of how microneedling works, browse the device range, add the pen and cartridges to a cart and send an enquiry.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== AEVORO design system ===== */
@@ -251,7 +251,7 @@ footer .logo .wordmark{height:18px;width:206px}
 .d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.38s}.d4{animation-delay:.52s}.d5{animation-delay:.9s}
 
 /* ===== exploded view ===== */
-.xv{overflow:hidden;background:linear-gradient(rgba(139,217,255,.06) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(139,217,255,.06) 1px,transparent 1px) 0 0/56px 56px,radial-gradient(50% 60% at 50% 55%,rgba(22,139,255,.22),transparent 70%),linear-gradient(180deg,var(--navy),var(--midnight))}
+.xv{overflow:clip;background:linear-gradient(rgba(139,217,255,.06) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(139,217,255,.06) 1px,transparent 1px) 0 0/56px 56px,radial-gradient(50% 60% at 50% 55%,rgba(22,139,255,.22),transparent 70%),linear-gradient(180deg,var(--navy),var(--midnight))}
 .xhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .xbox{position:relative;margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:24px;align-items:stretch}
 .xcanvas{position:relative;min-height:clamp(420px,52vw,640px);border-radius:var(--r-l);overflow:hidden;background:radial-gradient(60% 60% at 50% 55%,rgba(53,217,245,.10),transparent 70%);border:1px solid rgba(139,217,255,.14)}
@@ -307,7 +307,7 @@ footer .logo .wordmark{height:18px;width:206px}
 .card li{position:relative;padding:5px 0 5px 20px}
 .card li::before{content:"";position:absolute;left:0;top:15px;width:10px;height:1.5px;background:var(--blue)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(16,28,44,.08)}
-.price{font:500 32px var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price{font:500 32px var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.price small{font:400 15px var(--text);letter-spacing:0;color:var(--ink2)}
 
 /* ===== innovation ===== */
 .path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,64px);position:relative}
@@ -354,9 +354,6 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
 .qty{display:flex;align-items:center;gap:10px}.qty button{width:44px;min-height:44px;padding:0;font-size:16px;letter-spacing:0}
 .x{border:0!important;background:none;min-height:44px;padding:0 4px;color:var(--ink2);text-transform:none;letter-spacing:0}.x::after{display:none}
 .tot{display:flex;justify-content:space-between;font:500 24px var(--display);font-variant-numeric:tabular-nums}
-dialog{border:0;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);border-radius:var(--r-l);background:var(--white);color:var(--ink);box-shadow:0 40px 120px rgba(7,20,38,.3)}
-dialog::backdrop{background:rgba(7,20,38,.45);backdrop-filter:blur(6px)}
-dialog form{display:grid;gap:14px;padding:28px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .test{background:rgba(22,139,255,.08);border:1px solid rgba(22,139,255,.3);border-radius:var(--r-s);padding:11px 14px;font-size:14px}
 .done{text-align:center;padding:36px 28px}.done svg{width:76px;height:76px}.done p{margin:12px auto 22px}
@@ -395,7 +392,7 @@ dialog form{display:grid;gap:14px;padding:28px}
 @media(max-width:560px){.ctrl{gap:2px}.ctrl button{padding:0 11px;letter-spacing:.02em}}
 .treat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;margin-top:clamp(32px,4vw,56px)}
 .skinview{position:relative;min-height:clamp(380px,42vw,560px);border-radius:var(--r-l);overflow:hidden;background:#EAF1F8}
-.skinview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}.skinview img.on{opacity:1}
+.skinview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}.skinview img.on{opacity:1}
 .lay{position:absolute;left:16px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.88);color:#1D2B3C;font:500 14px/1.4 var(--text)}.l1{top:22%}.l2{top:50%}.l3{top:84%}
 .scale{position:absolute;right:14px;bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.88);color:#1D2B3C;font:400 13px/1.4 var(--text)}
 .phase{display:grid;gap:10px;align-content:stretch}
@@ -411,9 +408,14 @@ dialog form{display:grid;gap:14px;padding:28px}
 .care{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,5vw,72px);margin-top:32px;padding-top:28px;border-top:1px solid rgba(139,217,255,.18)}
 .care p{margin:0;max-width:70ch}.care a{color:var(--iceblue)}
 @media(max-width:980px){.treat,.care{grid-template-columns:minmax(0,1fr)}.reads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* phones and tablets: the picture stays in view while the steps scroll past below it (vyra/skin.js) */
+@media(max-width:980px) and (min-height:560px){.skinview{position:sticky;top:84px;z-index:2;align-self:start;min-height:0;height:clamp(230px,38svh,400px)}.phase button{min-height:132px;transition:background .4s,border-color .4s,opacity .25s}.phase button.past{opacity:0}}
+@media(max-width:560px){.lay{left:10px;padding:3px 10px;font-size:13px}.scale{right:10px;bottom:8px}}
 @media(max-width:560px){.reads{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1180px) and (min-width:1061px){.links{gap:14px}}
 
+/* not available yet: a greyed picture and a bold label */
+.card.soon .media img{filter:grayscale(1) contrast(.82) brightness(1.04);opacity:.62}.card.soon .concept{font-weight:700;color:var(--ink);border:1.5px solid var(--ink)}
 /* the small pen that follows the mouse (vyra/cursor.js) */
 .mpen,.mcell{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}
 .mpen{z-index:36;width:112px;height:91px;margin:-87px 0 0 -4px;transform-origin:4px 87px;opacity:0;transition:opacity .3s}.mpen.on{opacity:1}.mpen.on.soft{opacity:.22}
@@ -633,7 +635,7 @@ dialog form{display:grid;gap:14px;padding:28px}
     <p class="lead" style="margin:0;max-width:44ch">One flagship device, its single-use cartridges and the skin analysis that guides them. Buying for a clinic? <a href="#contact">Contact our partner team</a>.</p>
   </div>
   <div class="grid" id="cards"></div>
-  <p class="note" style="margin-top:22px">Pictures are computer renders of the VYRA device. The AEVORO Robot is a concept picture. Final finish, contents and prices will be confirmed before launch.</p>
+  <p class="note" style="margin-top:22px">Pictures are computer renders of the VYRA device. The AEVORO Robot is a concept picture. Final finish and contents will be confirmed before launch.</p>
 </div></section>
 
 <section class="band xv dark" id="innovation"><div class="wrap">
@@ -674,7 +676,7 @@ dialog form{display:grid;gap:14px;padding:28px}
     </div>
     <p class="note" style="margin-top:20px">General questions are welcome through the same form.</p>
   </div>
-  <form class="f glass" id="partnerForm">
+  <form class="f glass" id="partnerForm" style="scroll-margin-top:96px">
     <label>Organisation<input id="b-org" maxlength="200" autocomplete="organization"></label>
     <label>Your name<input id="b-name" maxlength="120" required autocomplete="name"></label>
     <label>Work email<input id="b-email" maxlength="200" type="email" required autocomplete="email"></label>
@@ -694,8 +696,8 @@ dialog form{display:grid;gap:14px;padding:28px}
   <div><p><a href="#technology">Our technology</a></p><p><a href="#devices">Our devices</a></p><p><a href="#innovation">Innovation</a></p><p><a href="#contact">Contact</a></p></div>
   <div><p>AEVORO devices are in development. They support skin analysis and skin care, and do not replace a doctor's diagnosis.</p><p>© 2026 AEVORO · <a href="#privacy" style="text-decoration:underline">Privacy</a> · <a href="#terms" style="text-decoration:underline">Terms</a></p>
   <p><a href="https://www.nodalscan.com/#building" target="_blank" rel="noopener" style="text-decoration:underline">AI Team by Nodal AI</a></p>
-  <details id="privacy"><summary>Privacy notice</summary><p>Our full privacy policy will be published before launch. The enquiry form emails the details you type to AEVORO, so that we can answer you. We do not use them for anything else. The free skin scan runs in your own browser, and the test checkout does not send or store what you type. For any question about your details, write to <a href="mailto:info@aevoroscience.com" style="text-decoration:underline">info@aevoroscience.com</a>.</p></details>
-  <details id="terms"><summary>Terms of use</summary><p>Full terms of sale and use will be published before launch. Checkout on this preview is a test and no money is charged.</p></details></div>
+  <details id="privacy"><summary>Privacy notice</summary><p>Our full privacy policy will be published before launch. The enquiry form emails the details you type to AEVORO, so that we can answer you. We do not use them for anything else. The free skin scan runs in your own browser, and your cart is kept only in your own browser until you send it to us as an enquiry. For any question about your details, write to <a href="mailto:info@aevoroscience.com" style="text-decoration:underline">info@aevoroscience.com</a>.</p></details>
+  <details id="terms"><summary>Terms of use</summary><p>Full terms of sale and use will be published before launch. The cart is for enquiries only. Online payment is not open, and no money is charged on this website.</p></details></div>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
@@ -703,29 +705,11 @@ dialog form{display:grid;gap:14px;padding:28px}
   <header><h3>Your cart</h3><button class="x" id="closeCart">Close</button></header>
   <div id="items"></div>
   <div class="foot">
-    <div class="tot"><span>Total</span><span id="total">$0</span></div>
-    <button class="pri" id="checkout">Checkout <span class="arrow" aria-hidden="true">→</span></button>
+    <div class="tot"><span>Total</span><span id="total">RM0</span></div>
+    <p class="note" style="margin:0">Online payment opens later. For now, send us your list and we will reply by email. This is not an order, and nothing is charged.</p>
+    <button class="pri" id="checkout">Send as an enquiry <span class="arrow" aria-hidden="true">→</span></button>
   </div>
 </aside>
-<dialog id="pay">
-  <form id="payForm">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Secure checkout</h3><button type="button" class="x" id="closePay">Cancel</button></div>
-    <div class="test">Test mode: no money is charged. Use card 4242 4242 4242 4242, any future date, any CVC.</div>
-    <label>Full name<input id="p-name" required autocomplete="name"></label>
-    <label>Email for receipt<input id="p-email" type="email" required autocomplete="email"></label>
-    <label>Shipping address<input id="p-addr" required autocomplete="street-address"></label>
-    <label>Card number<input id="cc-number" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" required></label>
-    <div class="two"><label>Expiry<input id="cc-exp" placeholder="MM / YY" autocomplete="cc-exp" required></label><label>CVC<input id="cc-csc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" required></label></div>
-    <span class="msg" id="p-err" style="color:#c0392b" role="alert"></span>
-    <button class="pri" type="submit" id="payBtn">Pay</button>
-  </form>
-  <div class="done" id="done" hidden>
-    <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="32" fill="none" stroke="#168BFF" stroke-width="3"/><path d="M22 37l10 10 18-22" fill="none" stroke="#168BFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h3 style="margin-top:14px">Order confirmed</h3>
-    <p id="doneTxt">Test payment approved.</p>
-    <button class="pri" id="doneBtn">Back to the site</button>
-  </div>
-</dialog>
 
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
@@ -734,20 +718,20 @@ dialog form{display:grid;gap:14px;padding:28px}
 const $=i=>document.getElementById(i);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P=[
- {id:'v1',name:'VYRA',sub:'AI skin intelligence and microneedling pen',img:'vyra/photos/pen.webp',alt:'The VYRA pen in satin gunmetal with a clear blue cartridge',tag:'Flagship device',pts:['Six speed levels on a clear display','Needle length set by a twist ring','Cordless, charges by USB-C'],cta:['#contact','Register interest','VYRA']},
- {id:'v2',name:'VYRA Cartridge',sub:'Single-use needle cartridge',img:'vyra/photos/cartridges.webp',alt:'Three clear blue VYRA needle cartridges',tag:'Single use',pts:['Locks in with a short twist','A new one for every person and session','Clear guide, so you see the treatment area'],cta:['#contact','Register interest','VYRA Cartridge']},
+ {id:'v1',name:'VYRA',sub:'AI skin intelligence and microneedling pen',img:'vyra/photos/pen.webp',alt:'The VYRA pen in satin gunmetal with a clear blue cartridge',tag:'Flagship device',pts:['Six speed levels on a clear display','Needle length set by a twist ring','Cordless, charges by USB-C'],price:1980},
+ {id:'v2',name:'VYRA Cartridge',sub:'Single-use needle cartridge',img:'vyra/photos/cartridges.webp',alt:'Three clear blue VYRA needle cartridges',tag:'Single use',pts:['Locks in with a short twist','A new one for every person and session','Clear guide, so you see the treatment area'],price:15,per:'per piece'},
  {id:'v3',name:'AEVORO Skin Analysis',sub:'AI scan from a single photo',img:'vyra/photos/aevoro-skin-analysis.webp',alt:'A phone showing the AEVORO skin analysis face map beside the pen',tag:'Try it now',pts:['Free scan reads wrinkles, pigmentation, pores and tone','Full report adds findings for each area','Free scan photos stay in your browser'],cta:['#skin','Scan your skin']},
- {id:'v4',name:'AEVORO Robot',sub:'Our robot for the clinic of tomorrow',img:'vyra/photos/aevoro-robot.webp',alt:'Concept picture of the AEVORO Robot, a white and gunmetal clinic robot with a black glass face',tag:'Coming soon',pts:['Now in design by the AEVORO team','Full details to be shared before launch','Register to be the first to hear'],cta:['#contact','Notify me','the AEVORO Robot']}
+ {id:'v4',name:'AEVORO Robot',sub:'Our robot for the clinic of tomorrow',img:'vyra/photos/aevoro-robot.webp',alt:'Concept picture of the AEVORO Robot, a white and gunmetal clinic robot with a black glass face',tag:'Coming soon',soon:true,pts:['Now in design by the AEVORO team','Full details to be shared before launch','Register to be the first to hear'],cta:['#contact','Notify me','the AEVORO Robot']}
 ];
-const fmt=n=>'$'+n.toLocaleString('en-US');
+const fmt=n=>'RM'+n.toLocaleString('en-US');
 let cart={};
 try{cart=JSON.parse(localStorage.getItem('aevoro-cart')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('aevoro-cart',JSON.stringify(cart))}catch(e){}};
-$('cards').innerHTML=P.map(p=>`<article class="card"><div class="core">
+$('cards').innerHTML=P.map(p=>`<article class="card${p.soon?' soon':''}"><div class="core">
  <div class="media"><img src="${p.img}" alt="${p.alt}" width="1320" height="908" loading="lazy"><span class="concept">${p.tag}</span></div>
  <div class="body"><h3>${p.name}</h3><p class="sub2">${p.sub}</p>
  <ul>${p.pts.map(t=>`<li>${t}</li>`).join('')}</ul>
- <div class="row">${p.price?`<div class="price">${fmt(p.price)}</div><button class="pri" data-add="${p.id}">Add to cart</button>`:`<a class="btn pri" href="${p.cta[0]}"${p.cta[2]?` data-interest="${p.cta[2]}"`:''}>${p.cta[1]}</a>`}</div></div></div></article>`).join('');
+ <div class="row">${p.price?`<div class="price">${fmt(p.price)}${p.per?` <small>${p.per}</small>`:''}</div><button class="pri" data-add="${p.id}">Add to cart</button>`:`<a class="btn pri" href="${p.cta[0]}"${p.cta[2]?` data-interest="${p.cta[2]}"`:''}>${p.cta[1]}</a>`}</div></div></div></article>`).join('');
 
 if(!reduce&&matchMedia('(hover:hover)').matches)for(const c of document.querySelectorAll('.card')){
   c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.transform=`perspective(1000px) rotateX(${(.5-y)*4}deg) rotateY(${(x-.5)*5}deg) translateY(-6px)`});
@@ -778,28 +762,14 @@ $('cartBtn').addEventListener('click',()=>open(true));
 $('closeCart').addEventListener('click',()=>open(false));
 $('scrim').addEventListener('click',()=>open(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
-const pay=$('pay');
-$('checkout').addEventListener('click',()=>{open(false);$('payForm').hidden=false;$('done').hidden=true;$('p-err').textContent='';$('payBtn').textContent='Pay '+fmt(total());pay.showModal()});
-$('closePay').addEventListener('click',()=>pay.close());
-$('cc-number').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,16);e.target.value=v.replace(/(.{4})/g,'$1 ').trim()});
-$('cc-exp').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=v.length>2?v.slice(0,2)+' / '+v.slice(2):v});
-$('payForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const num=$('cc-number').value.replace(/\s/g,''),exp=$('cc-exp').value.replace(/\D/g,''),cvc=$('cc-csc').value.replace(/\D/g,'');
-  const mm=+exp.slice(0,2),yy=+exp.slice(2),now=new Date(),cy=now.getFullYear()%100,cm=now.getMonth()+1;
-  let err='';
-  if(num!=='4242424242424242')err='In test mode only the card 4242 4242 4242 4242 is accepted.';
-  else if(exp.length!==4||mm<1||mm>12||yy<cy||(yy===cy&&mm<cm))err='Enter an expiry date in the future.';
-  else if(cvc.length<3)err='Enter a 3 or 4 digit CVC.';
-  $('p-err').textContent=err;if(err)return;
-  const b=$('payBtn');b.disabled=true;b.textContent='Processing…';
-  setTimeout(()=>{
-    const id='AEV-'+Math.random().toString(36).slice(2,8).toUpperCase();
-    $('doneTxt').textContent=`Test payment of ${fmt(total())} approved. Order ${id}. A receipt would be sent to ${$('p-email').value}.`;
-    cart={};draw();$('payForm').reset();b.disabled=false;$('payForm').hidden=true;$('done').hidden=false;
-  },1400);
+// Until online payment opens, the cart goes into the enquiry form as a list.
+let listed='';
+$('checkout').addEventListener('click',()=>{
+  const m=$('b-msg'),own=m.value.replace(listed,'').trim();
+  listed='I am interested in:\n'+Object.entries(cart).map(([k,q])=>{const p=P.find(x=>x.id===k);return`- ${q} x ${p.name} (${fmt(p.price*q)})`}).join('\n')+`\nTotal: ${fmt(total())}`;
+  m.value=own?listed+'\n\n'+own:listed;if($('b-type').selectedIndex===0)$('b-type').value='Individual with a question';
+  open(false);$('partnerForm').scrollIntoView();$('b-name').focus({preventScroll:true});
 });
-$('doneBtn').addEventListener('click',()=>pay.close());
 // Enquiries go to AEVORO's mailbox through the "enquiry" function in aevoro-app (supabase/functions/enquiry).
 const ENQUIRY='https://emapepscsgycmvoicatf.supabase.co/functions/v1/enquiry';
 $('partnerForm').addEventListener('submit',async e=>{
