@@ -351,6 +351,9 @@ aside header,aside .foot{padding:22px 24px;display:flex;justify-content:space-be
 aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:column;align-items:stretch;margin-top:auto}
 #items{padding:6px 24px;overflow:auto}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:16px 0;border-bottom:1px solid rgba(16,28,44,.08);font-weight:500}
+.price .bulk{display:block;margin-top:6px;font:500 15px/1.4 var(--text);letter-spacing:0;color:var(--ink)}
+.it .deal{color:var(--ink);font-weight:500}.it [data-bulk]{padding:0;color:#0B66D0;font-weight:600}
+.qty input{width:72px;min-height:44px;padding:0 6px;text-align:center;font-size:16px;appearance:textfield;-moz-appearance:textfield}.qty input::-webkit-inner-spin-button{appearance:none;margin:0}
 .qty{display:flex;align-items:center;gap:10px}.qty button{width:44px;min-height:44px;padding:0;font-size:16px;letter-spacing:0}
 .x{border:0!important;background:none;min-height:44px;padding:0 4px;color:var(--ink2);text-transform:none;letter-spacing:0}.x::after{display:none}
 .tot{display:flex;justify-content:space-between;font:500 24px var(--display);font-variant-numeric:tabular-nums}
@@ -719,11 +722,14 @@ const $=i=>document.getElementById(i);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P=[
  {id:'v1',name:'VYRA',sub:'Aesthetic microneedling pen with AI skin analysis',img:'vyra/photos/pen.webp',alt:'The VYRA pen in satin gunmetal with a clear blue cartridge',tag:'Flagship device',pts:['Six speed levels on a clear display','Needle length set by a twist ring','Cordless, charges by USB-C'],price:1980},
- {id:'v2',name:'VYRA Cartridge',sub:'Single-use needle cartridge',img:'vyra/photos/cartridges.webp',alt:'Three clear blue VYRA needle cartridges',tag:'Single use',pts:['Locks in with a short twist','A new one for every person and session','Clear guide, so you see the treatment area'],price:15,per:'per piece'},
+ {id:'v2',name:'VYRA Cartridge',sub:'Single-use needle cartridge',img:'vyra/photos/cartridges.webp',alt:'Three clear blue VYRA needle cartridges',tag:'Single use',pts:['Locks in with a short twist','A new one for every person and session','Clear guide, so you see the treatment area'],price:25,per:'per piece',bulk:{from:20,price:15}},
  {id:'v3',name:'AEVORO Skin Analysis',sub:'AI scan from a single photo',img:'vyra/photos/aevoro-skin-analysis.webp',alt:'A phone showing the AEVORO skin analysis face map beside the pen',tag:'Try it now',pts:['Free scan reads wrinkles, pigmentation, pores and tone','Full report adds findings for each area','Free scan photos stay in your browser'],cta:['#skin','Scan your skin']},
  {id:'v4',name:'AEVORO Robot',sub:'Our robot for the clinic of tomorrow',img:'vyra/photos/aevoro-robot.webp',alt:'Concept picture of the AEVORO Robot, a white and gunmetal clinic robot with a black glass face',tag:'Coming soon',soon:true,pts:['Now in design by the AEVORO team','Full details to be shared before launch','Register to be the first to hear'],cta:['#contact','Notify me','the AEVORO Robot']}
 ];
 const fmt=n=>'RM'+n.toLocaleString('en-US');
+// Price of one piece when q pieces are bought; the bulk price covers every piece.
+const each=(p,q)=>p.bulk&&q>=p.bulk.from?p.bulk.price:p.price||0;
+const MAX=9999;
 let cart={};
 try{cart=JSON.parse(localStorage.getItem('aevoro-cart')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('aevoro-cart',JSON.stringify(cart))}catch(e){}};
@@ -731,21 +737,24 @@ $('cards').innerHTML=P.map(p=>`<article class="card${p.soon?' soon':''}"><div cl
  <div class="media"><img src="${p.img}" alt="${p.alt}" width="1320" height="908" loading="lazy"><span class="concept">${p.tag}</span></div>
  <div class="body"><h3>${p.name}</h3><p class="sub2">${p.sub}</p>
  <ul>${p.pts.map(t=>`<li>${t}</li>`).join('')}</ul>
- <div class="row">${p.price?`<div class="price">${fmt(p.price)}${p.per?` <small>${p.per}</small>`:''}</div><button class="pri" data-add="${p.id}">Add to cart</button>`:`<a class="btn pri" href="${p.cta[0]}"${p.cta[2]?` data-interest="${p.cta[2]}"`:''}>${p.cta[1]}</a>`}</div></div></div></article>`).join('');
+ <div class="row">${p.price?`<div class="price">${fmt(p.price)}${p.per?` <small>${p.per}</small>`:''}${p.bulk?`<span class="bulk">${fmt(p.bulk.price)} per piece when you buy ${p.bulk.from} or more</span>`:''}</div><button class="pri" data-add="${p.id}">Add to cart</button>`:`<a class="btn pri" href="${p.cta[0]}"${p.cta[2]?` data-interest="${p.cta[2]}"`:''}>${p.cta[1]}</a>`}</div></div></div></article>`).join('');
 
 if(!reduce&&matchMedia('(hover:hover)').matches)for(const c of document.querySelectorAll('.card')){
   c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.transform=`perspective(1000px) rotateX(${(.5-y)*4}deg) rotateY(${(x-.5)*5}deg) translateY(-6px)`});
   c.addEventListener('pointerleave',()=>{c.style.transform=''});
 }
 
-const total=()=>Object.entries(cart).reduce((s,[k,q])=>s+(P.find(p=>p.id===k)?.price||0)*q,0);
+// Below the bulk quantity, say what the bulk price would save; offer it when it costs no more.
+const bulkNote=(p,q)=>{const b=p.bulk;if(!b||q>=b.from)return'';const now=p.price*q,then=b.price*b.from;
+  return then>now?`<div class="note">${fmt(b.price)} each from ${b.from} pieces</div>`:`<div class="note deal">${b.from} pieces cost ${fmt(then)}, ${then<now?`${fmt(now-then)} less than ${q}`:`the same as ${q}`}.</div><button class="x" data-bulk="${p.id}">Change to ${b.from}</button>`};
+const total=()=>Object.entries(cart).reduce((s,[k,q])=>{const p=P.find(p=>p.id===k);return p?s+each(p,q)*q:s},0);
 function draw(bump){
   for(const k in cart)if(!P.find(p=>p.id===k))delete cart[k];
   const n=Object.values(cart).reduce((a,b)=>a+b,0),c=$('count');
   c.textContent=n;
   if(bump){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
-  $('items').innerHTML=n?Object.entries(cart).map(([k,q])=>{const p=P.find(x=>x.id===k);return`<div class="it"><div>${p.name}<div class="note">${fmt(p.price)} each</div></div><span>${fmt(p.price*q)}</span>
-   <div class="qty"><button data-dec="${k}" aria-label="One less">−</button><span>${q}</span><button data-inc="${k}" aria-label="One more">+</button></div><button class="x" data-rm="${k}">Remove</button></div>`}).join(''):'<p style="padding:24px 0;color:var(--ink2)">Your cart is empty.</p>';
+  $('items').innerHTML=n?Object.entries(cart).map(([k,q])=>{const p=P.find(x=>x.id===k);return`<div class="it"><div>${p.name}<div class="note">${fmt(each(p,q))} each</div>${bulkNote(p,q)}</div><span>${fmt(each(p,q)*q)}</span>
+   <div class="qty"><button data-dec="${k}" aria-label="One less">−</button><input type="number" inputmode="numeric" min="1" max="${MAX}" value="${q}" data-qty="${k}" aria-label="Number of ${p.name}"><button data-inc="${k}" aria-label="One more">+</button></div><button class="x" data-rm="${k}">Remove</button></div>`}).join(''):'<p style="padding:24px 0;color:var(--ink2)">Your cart is empty.</p>';
   $('total').textContent=fmt(total());
   $('checkout').disabled=!n;
   save();
@@ -754,11 +763,13 @@ const open=on=>{$('drawer').classList.toggle('on',on);$('scrim').classList.toggl
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.add){cart[d.add]=(cart[d.add]||0)+1;draw(1);open(true)}
-  if(d.inc){cart[d.inc]++;draw(1)}
+  if(d.inc){cart[d.inc]=Math.min(MAX,cart[d.inc]+1);draw(1)}
+  if(d.bulk){cart[d.bulk]=P.find(p=>p.id===d.bulk).bulk.from;draw(1)}
   if(d.dec){if(--cart[d.dec]<1)delete cart[d.dec];draw()}
   if(d.rm){delete cart[d.rm];draw()}
 });
 $('cartBtn').addEventListener('click',()=>open(true));
+$('items').addEventListener('change',e=>{const k=e.target.dataset.qty;if(!k)return;const q=Math.floor(+e.target.value);if(q>=1)cart[k]=Math.min(MAX,q);draw()});
 $('closeCart').addEventListener('click',()=>open(false));
 $('scrim').addEventListener('click',()=>open(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
@@ -766,7 +777,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 let listed='';
 $('checkout').addEventListener('click',()=>{
   const m=$('b-msg'),own=m.value.replace(listed,'').trim();
-  listed='I am interested in:\n'+Object.entries(cart).map(([k,q])=>{const p=P.find(x=>x.id===k);return`- ${q} x ${p.name} (${fmt(p.price*q)})`}).join('\n')+`\nTotal: ${fmt(total())}`;
+  listed='I am interested in:\n'+Object.entries(cart).map(([k,q])=>{const p=P.find(x=>x.id===k);return`- ${q} x ${p.name} at ${fmt(each(p,q))} each (${fmt(each(p,q)*q)})`}).join('\n')+`\nTotal: ${fmt(total())}`;
   m.value=own?listed+'\n\n'+own:listed;if($('b-type').selectedIndex===0)$('b-type').value='Individual with a question';
   open(false);$('partnerForm').scrollIntoView();$('b-name').focus({preventScroll:true});
 });
