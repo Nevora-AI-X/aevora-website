@@ -27,4 +27,4 @@ if (view) {
   if (!still) new IntersectionObserver(e => { clearInterval(timer); if (e[0].isIntersecting && !touched && !narrow.matches) timer = setInterval(() => go((at + 1) % 4), 5000); }, { threshold: .3 }).observe(view);
 }
 // after a scan, point to the lowest reading and to the signs the scan saw
-addEventListener('aevoro:scan', e => { const low = [...e.detail.bars].sort((a, b) => a[1] - b[1])[0]; document.querySelectorAll('#reads .read').forEach(r => r.classList.toggle('lowest', (!!low && r.dataset.read === low[0]) || /some|many/.test((e.detail.signs || {})[r.dataset.sign] || ''))); });
+addEventListener('aevoro:scan', e => { const low = [...e.detail.bars].sort((a, b) => a[1] - b[1])[0]; document.querySelectorAll('#reads .read').forEach(r => r.classList.toggle('lowest', (!!low && r.dataset.read === low[0]) || (e.detail.signs || {})[r.dataset.sign] >= 2)); });
