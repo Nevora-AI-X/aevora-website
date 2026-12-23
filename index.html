@@ -657,15 +657,17 @@ dialog form{display:grid;gap:14px;padding:28px}
     <p class="note" style="margin-top:20px">General questions are welcome through the same form.</p>
   </div>
   <form class="f glass" id="partnerForm">
-    <label>Organisation<input id="b-org" autocomplete="organization"></label>
-    <label>Your name<input id="b-name" required autocomplete="name"></label>
-    <label>Work email<input id="b-email" type="email" required autocomplete="email"></label>
-    <label>Phone<input id="b-phone" type="tel" autocomplete="tel"></label>
+    <label>Organisation<input id="b-org" maxlength="200" autocomplete="organization"></label>
+    <label>Your name<input id="b-name" maxlength="120" required autocomplete="name"></label>
+    <label>Work email<input id="b-email" maxlength="200" type="email" required autocomplete="email"></label>
+    <label>Phone<input id="b-phone" maxlength="60" type="tel" autocomplete="tel"></label>
     <label>I am a<select id="b-type"><option>Hospital</option><option>Clinic</option><option>Distributor or reseller</option><option>Research institution</option><option>Investor</option><option>Individual with a question</option></select></label>
-    <label>Country<input id="b-country" autocomplete="country-name"></label>
+    <label>Country<input id="b-country" maxlength="80" autocomplete="country-name"></label>
     <label class="full">Estimated units per year<select id="b-vol"><option>Not sure yet</option><option>Under 50</option><option>50 to 500</option><option>500 to 5,000</option><option>Over 5,000</option></select></label>
-    <label class="full">How can we help?<textarea id="b-msg" rows="4" required></textarea></label>
-    <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="pri" type="submit">Send enquiry <span class="arrow" aria-hidden="true">→</span></button><span class="msg" id="b-ok" role="status"></span></div>
+    <label class="full">How can we help?<textarea id="b-msg" maxlength="4000" rows="4" required></textarea></label>
+    <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave this empty<input id="b-website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="note full" style="margin:0">We use these details only to answer your enquiry. They are emailed to AEVORO and not stored on this website.</p>
+    <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="pri" type="submit" id="b-send">Send enquiry <span class="arrow" aria-hidden="true">→</span></button><span class="msg" id="b-ok" role="status"></span></div>
   </form>
 </div></section>
 
@@ -674,7 +676,7 @@ dialog form{display:grid;gap:14px;padding:28px}
   <div><p><a href="#technology">Our technology</a></p><p><a href="#devices">Our devices</a></p><p><a href="#innovation">Innovation</a></p><p><a href="#contact">Contact</a></p></div>
   <div><p>AEVORO devices are in development. They support skin analysis and skin care, and do not replace a doctor's diagnosis.</p><p>© 2026 AEVORO · <a href="#privacy" style="text-decoration:underline">Privacy</a> · <a href="#terms" style="text-decoration:underline">Terms</a></p>
   <p><a href="https://www.nodalscan.com/#building" target="_blank" rel="noopener" style="text-decoration:underline">AI Team by Nodal AI</a></p>
-  <details id="privacy"><summary>Privacy notice</summary><p>Our full privacy policy will be published before launch. This preview does not collect or store any data you type.</p></details>
+  <details id="privacy"><summary>Privacy notice</summary><p>Our full privacy policy will be published before launch. The enquiry form emails the details you type to AEVORO, so that we can answer you. We do not use them for anything else. The free skin scan runs in your own browser, and the test checkout does not send or store what you type. For any question about your details, write to <a href="mailto:info@aevoroscience.com" style="text-decoration:underline">info@aevoroscience.com</a>.</p></details>
   <details id="terms"><summary>Terms of use</summary><p>Full terms of sale and use will be published before launch. Checkout on this preview is a test and no money is charged.</p></details></div>
 </div></footer>
 
@@ -780,7 +782,20 @@ $('payForm').addEventListener('submit',e=>{
   },1400);
 });
 $('doneBtn').addEventListener('click',()=>pay.close());
-$('partnerForm').addEventListener('submit',e=>{e.preventDefault();$('b-ok').textContent='Thank you. This preview is not connected yet, so nothing was sent.';e.target.reset()});
+// Enquiries go to AEVORO's mailbox through the "enquiry" function in aevoro-app (supabase/functions/enquiry).
+const ENQUIRY='https://emapepscsgycmvoicatf.supabase.co/functions/v1/enquiry';
+$('partnerForm').addEventListener('submit',async e=>{
+  e.preventDefault();const form=e.target,ok=$('b-ok'),send=$('b-send');if(send.disabled)return;
+  const v=i=>$('b-'+i).value,body={name:v('name'),email:v('email'),organisation:v('org'),phone:v('phone'),type:v('type'),country:v('country'),volume:v('vol'),message:v('msg'),website:v('website')};
+  send.disabled=true;ok.textContent='Sending…';
+  try{
+    const r=await fetch(ENQUIRY,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(40000)});
+    if(!r.ok)throw r.status;
+    form.reset();ok.textContent='Thank you. Your enquiry has been sent, and we will reply by email.';
+  }catch(err){
+    ok.textContent=err===400?'Please check your name, email and message, then send again.':'Your enquiry could not be sent, and what you typed is still here. Please try again, or write to info@aevoroscience.com.';
+  }finally{send.disabled=false}
+});
 
 document.addEventListener('click',e=>{const a=e.target.closest('[data-interest]');if(!a)return;const t=$('b-type'),m=$('b-msg');t.value='Individual with a question';if(!m.value)m.value='I would like to ask about '+a.dataset.interest+'.'});
 // ===== online skin scan (runs fully in the browser) =====
