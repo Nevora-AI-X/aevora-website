@@ -171,6 +171,7 @@ html.camopen{overflow:hidden}
 .unlock svg{width:18px;height:18px;flex:none;color:var(--action)}
 .next .ctas{justify-content:flex-start;align-items:center;column-gap:22px}
 .signin{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--action);text-decoration:none}
+.signin[hidden]{display:none}
 .signin:hover{text-decoration:underline;text-underline-offset:4px}
 .next .note{margin:var(--sp2) 0 0}
 .center{text-align:center}.center h2,.center p{margin-inline:auto}.center h2{max-width:22ch}
@@ -496,7 +497,7 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
   <div class="pillars">
     <article class="pillar glass">
       <svg viewBox="0 0 320 170" aria-hidden="true"><ellipse cx="160" cy="85" rx="46" ry="60" fill="none" stroke="#8493A3" stroke-width="1.5"/><g fill="#168BFF" fill-opacity=".16" stroke="#168BFF" stroke-width="1.2"><ellipse class="node" cx="160" cy="48" rx="24" ry="11"/><ellipse class="node" cx="138" cy="92" rx="13" ry="16"/><ellipse class="node" cx="182" cy="92" rx="13" ry="16"/><ellipse class="node" cx="160" cy="128" rx="13" ry="8"/></g><path d="M92 74h136" stroke="#35D9F5" stroke-width="2.5" stroke-linecap="round"/><g fill="none" stroke="#BFC9D4" stroke-width="1.5"><path d="M92 36V22h14M228 36V22h-14M92 134v14h14M228 134v14h-14"/></g></svg>
-      <div class="mono">01 · Scan</div><h3>Reads your skin from one photo</h3><p>The free scan reads wrinkles, pigmentation and pores, with tone, redness, brightness and texture. The full report adds findings for each area of the face.</p>
+      <div class="mono">01 · Scan</div><h3>Reads your skin from one photo</h3><p>The free scan reads wrinkles, pigmentation and pores, with tone, redness, brightness and texture. The full report<span data-soon>, opening soon,</span> adds findings for each area of the face.</p>
     </article>
     <article class="pillar glass">
       <svg viewBox="0 0 320 170" aria-hidden="true"><g stroke="#E3EAF2" stroke-width="10" stroke-linecap="round"><path d="M80 42h160M80 71h160M80 100h160M80 129h160"/></g><g stroke="#168BFF" stroke-width="10" stroke-linecap="round"><path d="M80 71h112M80 100h136M80 129h122"/><path class="node" d="M80 42h62" stroke="#35D9F5"/></g></svg>
@@ -576,16 +577,16 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
         <p class="note" style="margin-top:var(--sp2)">This preview measures only what shows in your photo. Lighting, camera, make-up and expression change the results. It does not read acne scars, because small dents need light from the side to show. It is not a medical diagnosis.</p>
         <a class="btn" id="sWhy" href="#treatment" style="margin-top:var(--sp3)">What this means for treatment <span class="arrow" aria-hidden="true">→</span></a>
         <div class="next" id="sNext">
-          <div class="mono">Full report · free</div>
-          <h3>Continue to your full skin report</h3>
-          <p>Register free to unlock:</p>
+          <div class="mono" id="sNextTag">Full report · opening soon</div>
+          <h3 id="sNextTitle">Your full skin report is opening soon</h3>
+          <p id="sNextLead">When it opens, you can register free and get:</p>
           <ul class="unlock">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>A face map with findings for each area</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>A PDF report to download or send</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your saved history, to compare scans over time</li>
           </ul>
-          <div class="ctas"><a class="btn pri" id="sFull" href="https://aevoro.netlify.app/signup">Register free <span class="arrow" aria-hidden="true">→</span></a><a class="signin" id="sLogin" href="https://aevoro.netlify.app/login">Already registered? Sign in</a></div>
-          <p class="note">This preview photo stays on your device and isn't saved. In your account you take a new photo, after you agree to how it is used.</p>
+          <div class="ctas"><a class="btn pri" id="sFull" href="#partnerForm"><span id="sFullText">Tell me when it opens</span> <span class="arrow" aria-hidden="true">→</span></a><a class="signin" id="sLogin" href="#partnerForm" hidden>Already registered? Sign in</a></div>
+          <p class="note" id="sNextNote">This preview photo stays on your device. It isn't saved, and it isn't sent with your message.</p>
         </div>
         <div class="ctas" style="justify-content:flex-start;margin-top:var(--sp3)"><button id="sAgain">Scan another photo</button></div>
       </div>
@@ -682,7 +683,7 @@ aside .foot{border:0;border-top:1px solid rgba(16,28,44,.08);flex-direction:colu
   <form class="f glass" id="partnerForm" style="scroll-margin-top:96px">
     <label>Organisation<input id="b-org" maxlength="200" autocomplete="organization"></label>
     <label>Your name<input id="b-name" maxlength="120" required autocomplete="name"></label>
-    <label>Work email<input id="b-email" maxlength="200" type="email" required autocomplete="email"></label>
+    <label>Email<input id="b-email" maxlength="200" type="email" required autocomplete="email"></label>
     <label>Phone<input id="b-phone" maxlength="60" type="tel" autocomplete="tel"></label>
     <label>I am a<select id="b-type"><option>Aesthetic clinic</option><option>Salon or spa</option><option>Distributor or reseller</option><option>Research institution</option><option>Investor</option><option>Individual with a question</option></select></label>
     <label>Country<input id="b-country" maxlength="80" autocomplete="country-name"></label>
@@ -723,7 +724,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P=[
  {id:'v1',name:'VYRA',sub:'Aesthetic microneedling pen with AI skin analysis',img:'vyra/photos/pen.webp',alt:'The VYRA pen in satin gunmetal with a clear blue cartridge',tag:'Flagship device',pts:['Six speed levels on a clear display','Needle length set by a twist ring','Cordless, charges by USB-C'],price:1980},
  {id:'v2',name:'VYRA Cartridge',sub:'Single-use needle cartridge',img:'vyra/photos/cartridges.webp',alt:'Three clear blue VYRA needle cartridges',tag:'Single use',pts:['Locks in with a short twist','A new one for every person and session','Clear guide, so you see the treatment area'],price:25,per:'per piece',bulk:{from:20,price:15}},
- {id:'v3',name:'AEVORO Skin Analysis',sub:'AI scan from a single photo',img:'vyra/photos/aevoro-skin-analysis.webp',alt:'A phone showing the AEVORO skin analysis face map beside the pen',tag:'Try it now',pts:['Free scan reads wrinkles, pigmentation, pores and tone','Full report adds findings for each area','Free scan photos stay in your browser'],cta:['#skin','Scan your skin']},
+ {id:'v3',name:'AEVORO Skin Analysis',sub:'AI scan from a single photo',img:'vyra/photos/aevoro-skin-analysis.webp',alt:'A phone showing the AEVORO skin analysis face map beside the pen',tag:'Try it now',pts:['Free scan reads wrinkles, pigmentation, pores and tone','Full report<span data-soon>, opening soon,</span> adds findings for each area','Free scan photos stay in your browser'],cta:['#skin','Scan your skin']},
  {id:'v4',name:'AEVORO Robot',sub:'Our robot for the clinic of tomorrow',img:'vyra/photos/aevoro-robot.webp',alt:'Concept picture of the AEVORO Robot, a white and gunmetal clinic robot with a black glass face',tag:'Coming soon',soon:true,pts:['Now in design by the AEVORO team','Full details to be shared before launch','Register to be the first to hear'],cta:['#contact','Notify me','the AEVORO Robot']}
 ];
 const fmt=n=>'RM'+n.toLocaleString('en-US');
@@ -802,11 +803,22 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-interest]'
 const fx=$('sFx'),cx=fx.getContext('2d'),img=$('sImg'),frame=$('sFrame');
 let running=false;
 const steps=['Reading your photo','Mapping skin zones','Measuring tone and texture','Building your report'];
-// The full report lives in the AEVORO app. The public website (aevoroscience.com, or its github.io address)
-// sends people to the app's own address;
-// the app's copy of this page links to its own pages.
-const APP=/(^|\.)github\.io$|^(www\.)?aevoroscience\.com$/.test(location.hostname)?'https://aevoro.netlify.app':'';
-$('sFull').href=APP+'/signup';$('sLogin').href=APP+'/login';
+// The full report lives in the AEVORO app, which is still private, so this page says "opening soon" and
+// offers the enquiry form. When the app opens to everyone, set APP_OPEN to true: Register and Sign in come back.
+// The app's own copy of this page always links to its own pages.
+const APP_OPEN=false,IN_APP=location.hostname==='aevoro.netlify.app',APP=IN_APP?'':'https://aevoro.netlify.app';
+if(APP_OPEN||IN_APP){
+  const text={sNextTag:'Full report · free',sNextTitle:'Continue to your full skin report',sNextLead:'Register free to unlock:',sFullText:'Register free',
+    sNextNote:"This preview photo stays on your device and isn't saved. In your account you take a new photo, after you agree to how it is used."};
+  for(const id in text)$(id).textContent=text[id];
+  document.querySelectorAll('[data-soon]').forEach(e=>e.remove());
+  $('sFull').href=APP+'/signup';$('sLogin').href=APP+'/login';$('sLogin').hidden=false;
+}else $('sFull').addEventListener('click',e=>{
+  e.preventDefault();const m=$('b-msg'),ask='Please tell me when the full skin report opens.';
+  if(!m.value.includes(ask))m.value=m.value.trim()?m.value.trim()+'\n\n'+ask:ask;
+  $('b-type').value='Individual with a question';
+  $('partnerForm').scrollIntoView();$('b-name').focus({preventScroll:true});
+});
 // Photo checks with MediaPipe's face and hand models, served from this site (no third-party CDN).
 // They only judge whether a photo is usable: the whole face inside the oval, nothing covering it,
 // one face, looking straight, eyes open, even light and a sharp photo. They do not analyse skin.
